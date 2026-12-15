@@ -12,13 +12,24 @@
     --bg:#f4f6fa; --card:#fff; --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
     --brand:#1e3a8a; --brand2:#3b5bdb; --ok:#15803d; --okbg:#dcfce7; --cek:#b91c1c; --cekbg:#fee2e2; --wk:#f3f4f6;
   }
+  body.plant-p2{
+    --brand:#0f766e; --brand2:#0d9488;
+  }
   *{box-sizing:border-box}
   body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-  header{background:var(--brand);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-  header h1{margin:0;font-size:17px;font-weight:600}
-  header .sub{opacity:.75;font-size:12px}
+  header{background:var(--brand);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;transition:background .25s ease}
+  header h1{margin:0;font-size:17px;font-weight:600;display:flex;align-items:center;gap:8px}
+  header .sub{opacity:.8;font-size:12px}
+  .plant-sw{display:inline-flex;background:rgba(0,0,0,.22);padding:3px;border-radius:8px;gap:3px;border:1px solid rgba(255,255,255,.16)}
+  .plant-sw button{border:0;background:transparent;color:#e0e7ff;padding:5px 12px;border-radius:6px;cursor:pointer;font-size:12.5px;font-weight:600;transition:all .15s}
+  .plant-sw button.on{background:#fff;color:var(--brand);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .plant-sw button:disabled{opacity:.45;cursor:not-allowed}
+  .plant-pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:700;background:#dbeafe;color:#1e3a8a}
+  .plant-pill.p2{background:#ccfbf1;color:#0f766e}
+  .plant-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:8px;margin-bottom:12px;font-size:13px;font-weight:600;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a}
+  body.plant-p2 .plant-banner{background:#f0fdfa;border-color:#99f6e4;color:#0f766e}
   nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-  nav button{background:transparent;border:0;color:#cbd5ff;padding:8px 14px;border-radius:6px;cursor:pointer;font-size:14px}
+  nav button{background:transparent;border:0;color:#cbd5ff;padding:8px 13px;border-radius:6px;cursor:pointer;font-size:13.5px}
   nav button.on{background:#fff;color:var(--brand);font-weight:600}
   main{padding:16px 20px;max-width:1800px;margin:0 auto}
   .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
@@ -26,9 +37,9 @@
   label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
   select,input[type=date],input[type=text],input[type=file]{padding:6px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff}
   button.btn{background:var(--brand2);color:#fff;border:0;padding:8px 14px;border-radius:6px;cursor:pointer;font:inherit;font-weight:500;transition:background .15s}
-  button.btn:hover{background:#2f4bc7}
+  button.btn:hover{filter:brightness(.92)}
   button.btn.alt{background:#fff;color:var(--brand2);border:1px solid var(--brand2)}
-  button.btn.alt:hover{background:#eef4ff}
+  button.btn.alt:hover{background:#f1f5f9}
   button.btn.danger{background:var(--cek);color:#fff}
   button.btn.danger:hover{background:#991b1b}
   button.btn.excel{background:#15803d;color:#fff}
@@ -44,10 +55,8 @@
   .kpi.click{cursor:pointer;transition:box-shadow .15s,transform .15s}
   .kpi.click:hover{box-shadow:0 4px 12px rgba(0,0,0,.1);transform:translateY(-1px)}
   .kpi.click .hint{font-size:11px;color:var(--muted);margin-top:2px}
-  #rDiff tr.go{cursor:pointer}
-  #rDiff tr.go:hover td{background:#eef4ff}
-  #bDiff tr.go{cursor:pointer}
-  #bDiff tr.go:hover td{background:#eef4ff}
+  #rDiff tr.go,#bDiff tr.go{cursor:pointer}
+  #rDiff tr.go:hover td,#bDiff tr.go:hover td{background:#eef4ff}
   .scroll{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:8px;background:#fff}
   table{border-collapse:separate;border-spacing:0;font-size:12.5px;width:100%}
   th,td{padding:5px 8px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);white-space:nowrap;text-align:right}
@@ -89,9 +98,6 @@
   .dock-h h3{margin:0;font-size:15px}
   .dos{margin-top:8px;font-size:12.5px;color:var(--muted)}
   .dos span{display:inline-block;background:#eef1f8;border-radius:5px;padding:2px 8px;margin:2px 4px 2px 0;color:var(--ink)}
-  .doTag{display:inline-block;background:#eef1f8;border-radius:5px;padding:2px 7px;margin:1px 4px 1px 0;color:var(--ink);font-size:12px}
-  td.note{white-space:normal;min-width:300px;max-width:420px;font-size:12px;line-height:1.4;color:#7f1d1d}
-  td.cek small,td.cek .small{font-weight:500}
   tr.doRow td.doCell{background:#fde047}
   tr.doRow td.ok{background:#16a34a;color:#fff}
   tr.doRow td.cek{background:#dc2626;color:#fff}
@@ -126,9 +132,7 @@
   }
   .modal-backdrop.show .modal-box{transform:scale(1) translateY(0)}
   .modal-head{display:flex;align-items:flex-start;gap:14px}
-  .modal-icon{
-    width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  }
+  .modal-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
   .modal-icon.warn{background:#fef3c7;color:#d97706}
   .modal-icon.danger{background:var(--cekbg);color:var(--cek)}
   .modal-title{margin:0 0 4px;font-size:16px;font-weight:650;color:var(--ink)}
@@ -158,20 +162,12 @@
     display:flex;align-items:center;justify-content:center;
     box-shadow:0 0 0 8px rgba(21,128,61,.08);
   }
-  .center-pop-badge.warn{
-    background:#ffedd5;color:#c2410c;
-    box-shadow:0 0 0 8px rgba(194,65,12,.08);
-  }
+  .center-pop-badge.warn{background:#ffedd5;color:#c2410c;box-shadow:0 0 0 8px rgba(194,65,12,.08)}
   .center-pop-title{margin:0 0 8px;font-size:22px;font-weight:750;color:var(--ink)}
   .center-pop-sub{margin:0 0 14px;font-size:14.5px;color:var(--muted);line-height:1.5}
   .center-pop-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
-  .center-pop-tag{
-    background:#f0fdf4;border:1px solid #86efac;color:#166534;
-    padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:600;
-  }
-  .center-pop-tag.dup{
-    background:#fff7ed;border-color:#fdba74;color:#9a3412;
-  }
+  .center-pop-tag{background:#f0fdf4;border:1px solid #86efac;color:#166534;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:600}
+  .center-pop-tag.dup{background:#fff7ed;border-color:#fdba74;color:#9a3412}
 
   #toast{
     position:fixed;bottom:22px;right:22px;background:#1e293b;color:#fff;
@@ -198,8 +194,7 @@
 
   /* ===== login & user ===== */
   body:not(.authed) header, body:not(.authed) main{display:none}
-  #login{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden;
-    background:#1e3a8a}
+  #login{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden;background:#1e3a8a}
   #loginBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
   #login::before{content:"";position:absolute;inset:0;background:rgba(15,23,42,.38);z-index:1;pointer-events:none}
   #login.hide{display:none !important}
@@ -225,7 +220,6 @@
 </head>
 <body>
 <div id="login">
-  <!-- Background foto gedung PT K.B.I. dari Google Drive -->
   <img id="loginBg"
        src="https://lh3.googleusercontent.com/d/1ryg9y8Ikk2Sl45mm3JyT_6nP02TM5NIN"
        alt="PT Kyoraku Blowmolding Indonesia"
@@ -274,6 +268,10 @@
   <div>
     <h1>TMMIN ⇄ INTACS — Monitoring Order Delivery</h1>
     <div class="sub" id="status">Memuat…</div>
+  </div>
+  <div class="plant-sw" id="plantSwitch" title="Pilih Plant Operasional">
+    <button type="button" data-plant="P1" class="on">Plant 1</button>
+    <button type="button" data-plant="P2">Plant 2</button>
   </div>
   <nav>
     <button data-tab="resume" class="on">Resume Bulanan</button>
@@ -358,7 +356,7 @@
   <section id="tab-closing" class="hide">
     <div class="card">
       <h3 style="margin-top:0">Rekonsiliasi Closing Akunting (Invoice TMMIN ⇄ Rekapan &amp; Intacs)</h3>
-      <p class="muted small" style="margin-top:-6px">Upload file detail invoice dari TMMIN (contoh: <b>Detail TMMIN INVA-26110057.xlsx</b>). Sistem otomatis menyimpan ke database, mencocokkan berdasarkan <b>Manifest (GR/SA Number) + Part No (Material + Color Suffix)</b>, menarik <b>No DO Intacs</b>, dan menghitung selisih Qty maupun Rupiah untuk kebutuhan closing tim akunting.</p>
+      <p class="muted small" style="margin-top:-6px">Upload file detail invoice dari TMMIN (contoh: <b>Detail TMMIN INVA-26110057.xlsx</b>). Sistem otomatis menyimpan ke database per Plant, mencocokkan berdasarkan <b>Manifest (GR/SA Number) + Part No (Material + Color Suffix)</b>, menarik <b>No DO Intacs</b>, dan menghitung selisih Qty maupun Rupiah.</p>
       <div class="bar">
         <label>Bulan Rekapan <select id="cMonth"></select></label>
         <label>File Detail Invoice TMMIN (.xlsx / .xls)
@@ -425,11 +423,15 @@
   <!-- ============ UPLOAD ============ -->
   <section id="tab-upload" class="hide">
     <div class="card">
-      <h3 style="margin-top:0">Upload file Excel</h3>
-      <p class="muted">Pilih file Excel yang sama dengan format sebelumnya. Sheet yang dikenali: <b>Data Order</b>, <b>Intacs</b>, dan (opsional) <b>Resume Delivery</b> untuk membaca daftar Master Part. File dibaca di browser (otomatis melewati order dengan <b>Qty = 0</b> serta memfilter khusus customer <b>TOYOTA / TMMIN</b> untuk Intacs), lalu hanya kolom yang diperlukan yang dikirim ke database.</p>
+      <div class="plant-banner" id="upPlantBanner">
+        <span>Target Database Aktif: <b id="upPlantName">Plant 1</b></span>
+        <span class="small">Pastikan plant di header atas sudah sesuai sebelum klik Upload Data</span>
+      </div>
+      <h3 style="margin-top:0">Upload file Excel / TXT / CSV</h3>
+      <p class="muted">Pilih file dari customer. Sheet yang dikenali: <b>Data Order</b>, <b>Intacs</b>, dan (opsional) <b>Resume Delivery</b> untuk Master Part. File dibaca di browser (otomatis melewati order dengan <b>Qty = 0</b> serta memfilter khusus customer <b>TOYOTA / TMMIN</b> untuk Intacs).</p>
       <div class="drop">
         <input type="file" id="file" multiple accept=".xlsx,.xlsm,.xls,.txt,.tsv,.csv">
-        <div class="small" style="margin-top:8px">Bisa juga memilih <b>satu atau beberapa file .txt / .csv</b> hasil export order/intacs (format sama dengan sheet Data Order / Intacs).<br>Data yang sudah ada &amp; order <b>Qty = 0</b> otomatis ditolak/diabaikan. Duplikat Data Order diseleksi berdasarkan <b>UNIQ (Dock+P-Lane+Cycle+Manifest+Uniq)</b>.</div>
+        <div class="small" style="margin-top:8px">Bisa memilih <b>satu atau beberapa file .txt / .csv</b> hasil export order/intacs.<br>Data yang sudah ada &amp; order <b>Qty = 0</b> otomatis ditolak/diabaikan. Duplikat Data Order diseleksi berdasarkan <b>UNIQ (Dock+P-Lane+Cycle+Manifest+Uniq)</b>.</div>
       </div>
       <div id="upInfo" class="hide" style="margin-top:14px">
         <table style="width:auto" id="upTable"></table>
@@ -441,7 +443,7 @@
       </div>
     </div>
     <div class="card">
-      <h3 style="margin-top:0">Isi database saat ini</h3>
+      <h3 style="margin-top:0">Isi database saat ini (<span id="dbPlantTitle">Plant 1</span>)</h3>
       <div id="dbInfo" class="muted">–</div>
     </div>
   </section>
@@ -456,8 +458,8 @@
         <button class="btn" id="mSaveAll" style="align-self:flex-end;margin-left:auto" disabled>Simpan semua yang diedit</button>
       </div>
       <div class="small muted" style="margin-bottom:8px"><span id="mState"></span>
-        Klik ikon pensil untuk mengubah baris, lalu ikon ceklis (simpan, langsung ke database) atau silang (batal). Ikon tempat sampah menghapus part dari master.
-        Baris oranye = ID Inv. kosong, merah = Part No dobel.</div>
+        Daftar Master Part khusus <b id="mPlantLabel">Plant 1</b>. Part No yang sama tetap aman terdaftar terpisah antara Plant 1 dan Plant 2.
+        Baris oranye = ID Inv. kosong, merah = Part No dobel di plant ini.</div>
       <div class="scroll"><table id="mTable"></table></div>
     </div>
   </section>
@@ -465,16 +467,23 @@
   <!-- ============ PENGATURAN (ADMIN) ============ -->
   <section id="tab-settings" class="hide">
     <div class="card">
-      <h3 style="margin-top:0">Pengaturan — Manajemen User</h3>
+      <h3 style="margin-top:0">Pengaturan — Manajemen User &amp; Akses Plant</h3>
       <p class="muted small" style="margin-top:-6px">
         <span class="rolebadge">ADMIN</span> semua menu + Pengaturan.
         &nbsp;<span class="rolebadge user">USER</span> hanya Resume Bulanan, Harian per Dock, Rekapan, Upload Data, dan Master Part.
-        Perubahan role / status aktif berlaku langsung pada request berikutnya.
+        Atur kolom <b>Akses Plant</b> untuk mengunci operator pada plant tertentu atau membebaskan ke semua plant.
       </p>
       <div class="bar">
         <label>Username <input type="text" id="nuUser" autocomplete="off" placeholder="mis. budi"></label>
         <label>Nama <input type="text" id="nuName" autocomplete="off" placeholder="Nama lengkap"></label>
         <label>Role <select id="nuRole"><option value="user">User</option><option value="admin">Admin</option></select></label>
+        <label>Akses Plant
+          <select id="nuPlant">
+            <option value="ALL">Semua Plant (P1 &amp; P2)</option>
+            <option value="P1">Plant 1 Saja</option>
+            <option value="P2">Plant 2 Saja</option>
+          </select>
+        </label>
         <label>Password (min. 6) <input type="password" id="nuPass" autocomplete="new-password"></label>
         <button class="btn" id="nuAdd" style="align-self:flex-end">+ Tambah User</button>
       </div>
@@ -515,12 +524,17 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" async></script>
 <script>
-/* ---------- util ---------- */
+/* ---------- util & plant state ---------- */
 const $ = s => document.querySelector(s);
 let TOKEN = null, ME = null;
+window.ACTIVE_PLANT = 'P1';
+const plantLabel = p => (p === 'P2' ? 'Plant 2' : 'Plant 1');
+
 const store = {
   get(){ try { return sessionStorage.getItem('tmmin_tok'); } catch(e){ return null; } },
-  set(v){ try { v ? sessionStorage.setItem('tmmin_tok', v) : sessionStorage.removeItem('tmmin_tok'); } catch(e){} }
+  set(v){ try { v ? sessionStorage.setItem('tmmin_tok', v) : sessionStorage.removeItem('tmmin_tok'); } catch(e){} },
+  getPlant(){ try { return sessionStorage.getItem('tmmin_plant') || 'P1'; } catch(e){ return 'P1'; } },
+  setPlant(p){ try { sessionStorage.setItem('tmmin_plant', p); } catch(e){} }
 };
 const api = (fn, ...a) => new Promise((ok, err) =>
   google.script.run.withSuccessHandler(ok).withFailureHandler(e => {
@@ -532,17 +546,65 @@ const fmtRp = n => 'Rp ' + Math.round(n || 0).toLocaleString('id-ID');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const debounce = (f, ms = 250) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => f(...a), ms); }; };
 
-/* ---------- cache sisi browser ---------- */
+/* ---------- cache sisi browser (per plant) ---------- */
 const CACHE = {};
-const ckey = (fn, ...a) => fn + '|' + JSON.stringify(a);
+const ckey = (fn, ...a) => (window.ACTIVE_PLANT || 'P1') + '|' + fn + '|' + JSON.stringify(a);
 const cachedApi = (fn, ...a) => {
   const k = ckey(fn, ...a);
   if (!CACHE[k]) CACHE[k] = api(fn, ...a).catch(e => { delete CACHE[k]; throw e; });
   return CACHE[k];
 };
 const clearCache = () => Object.keys(CACHE).forEach(k => delete CACHE[k]);
-const dropCache = prefixes => Object.keys(CACHE).forEach(k => { if (prefixes.some(p => k.startsWith(p + '|'))) delete CACHE[k]; });
+const dropCache = prefixes => {
+  const pfx = (window.ACTIVE_PLANT || 'P1') + '|';
+  Object.keys(CACHE).forEach(k => {
+    if (prefixes.some(p => k.startsWith(pfx + p + '|'))) delete CACHE[k];
+  });
+};
 function invalidateDerived(){ CLOSING_BASE = null; BAL_BASE = null; }
+
+function setActivePlant(p, reload = true){
+  const target = (p === 'P2') ? 'P2' : 'P1';
+  if (ME && ME.plantAccess && ME.plantAccess !== 'ALL' && ME.plantAccess !== target){
+    toast(`Akun Anda hanya memiliki akses untuk ${plantLabel(ME.plantAccess)}.`, 3000, 'error');
+    return;
+  }
+  window.ACTIVE_PLANT = target;
+  store.setPlant(target);
+  document.body.classList.toggle('plant-p2', target === 'P2');
+  document.querySelectorAll('#plantSwitch button').forEach(b => {
+    b.classList.toggle('on', b.dataset.plant === target);
+  });
+  const lbl = plantLabel(target);
+  if ($('#upPlantName')) $('#upPlantName').textContent = lbl;
+  if ($('#dbPlantTitle')) $('#dbPlantTitle').textContent = lbl;
+  if ($('#mPlantLabel')) $('#mPlantLabel').textContent = lbl;
+
+  if (reload && ME){
+    MONTH = null; DAILY = null; STATUS = null;
+    REKAP_ROWS = []; REKAP_SRC = null;
+    CLOSING_BASE = null; CLOSING_INV_ROWS = []; CLOSING_MERGED = [];
+    BAL_BASE = null; BAL_FILE = null; BAL_ROWS = [];
+    $('#dDate').value = '';
+    resetUploadForm();
+    init().then(() => {
+      const activeTab = document.querySelector('nav button.on');
+      const t = activeTab ? activeTab.dataset.tab : 'resume';
+      if (t === 'daily') loadDaily();
+      else if (t === 'rekap') loadRekap();
+      else if (t === 'closing') initClosingTab();
+      else if (t === 'balance') initBalanceTab();
+      else if (t === 'master') loadMaster();
+      else if (t === 'upload') renderDb();
+    });
+  }
+}
+
+document.querySelectorAll('#plantSwitch button').forEach(b => {
+  b.onclick = () => {
+    if (b.dataset.plant !== window.ACTIVE_PLANT) setActivePlant(b.dataset.plant, true);
+  };
+});
 
 /* ---------- paginasi render tabel besar ---------- */
 const PAGE = 500;
@@ -552,33 +614,24 @@ function moreRow(cols, shown, total, fn){
 }
 
 function showCenterPopup({ title, sub, tags = [], mode = 'success', duration = 3000 }){
-  const pop = $('#centerPop');
-  const card = $('#centerPopCard');
-  const badge = $('#centerPopBadge');
-
+  const pop = $('#centerPop'), card = $('#centerPopCard'), badge = $('#centerPopBadge');
   const isWarn = mode === 'duplicate';
   card.classList.toggle('dup-only', isWarn);
   badge.className = 'center-pop-badge' + (isWarn ? ' warn' : '');
   badge.innerHTML = isWarn
     ? '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
     : '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
-
   $('#centerPopTitle').textContent = title;
   $('#centerPopSub').textContent = sub;
-  $('#centerPopTags').innerHTML = tags
-    .map(t => `<span class="center-pop-tag${t.dup ? ' dup' : ''}">${esc(t.text)}</span>`)
-    .join('');
-
+  $('#centerPopTags').innerHTML = tags.map(t => `<span class="center-pop-tag${t.dup ? ' dup' : ''}">${esc(t.text)}</span>`).join('');
   pop.classList.add('show');
   clearTimeout(showCenterPopup.t);
-  showCenterPopup.t = setTimeout(() => {
-    pop.classList.remove('show');
-  }, duration);
+  showCenterPopup.t = setTimeout(() => pop.classList.remove('show'), duration);
 }
 
 function toast(t, ms = 3500, type = 'info'){
   const e = $('#toast');
-  const isErr = /gagal|error|wajib|dobel|tidak/i.test(t) || type === 'error';
+  const isErr = /gagal|error|wajib|dobel|tidak|ditolak/i.test(t) || type === 'error';
   const isOk = /selesai|tersimpan|dihapus|dimuat|disimpan/i.test(t) || type === 'success';
   const ic = isErr
     ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>'
@@ -603,21 +656,12 @@ function askConfirm(msg, { title = 'Konfirmasi', okText = 'Ya, Lanjutkan', cance
     icon.innerHTML = danger
       ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>'
       : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
-
-    const close = res => {
-      modal.classList.remove('show');
-      document.removeEventListener('keydown', onKey);
-      resolve(res);
-    };
-    const onKey = e => {
-      if (e.key === 'Escape') close(false);
-      if (e.key === 'Enter') { e.preventDefault(); close(true); }
-    };
+    const close = res => { modal.classList.remove('show'); document.removeEventListener('keydown', onKey); resolve(res); };
+    const onKey = e => { if (e.key === 'Escape') close(false); if (e.key === 'Enter') { e.preventDefault(); close(true); } };
     btnOk.onclick = () => close(true);
     btnCancel.onclick = () => close(false);
     modal.onclick = e => { if (e.target === modal) close(false); };
     document.addEventListener('keydown', onKey);
-
     modal.classList.add('show');
     setTimeout(() => btnOk.focus(), 50);
   });
@@ -656,17 +700,21 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
 
 /* ---------- init ---------- */
 async function init(){
+  const p = window.ACTIVE_PLANT || 'P1';
   let boot;
   try { boot = await api('getInit'); } catch(e){ $('#status').textContent = 'Gagal memuat: ' + e.message; return; }
+  if (window.ACTIVE_PLANT !== p) return;
   const s = STATUS = boot.status;
-  $('#status').textContent = `Data Order ${fmt(s.orderRows)} baris · Intacs ${fmt(s.intacsRows)} baris · Master ${fmt(s.masterRows)} part`;
+  $('#status').textContent = `${plantLabel(p)} · Order ${fmt(s.orderRows)} baris · Intacs ${fmt(s.intacsRows)} baris · Master ${fmt(s.masterRows)} part`;
   renderDb();
   const months = Object.keys(Object.assign({}, s.orderMonths, s.intacsMonths)).sort();
   const sel = $('#rMonth');
   sel.innerHTML = months.map(m => `<option value="${m}">${monthLabel(m)}</option>`).join('');
   if (!months.length || !boot.ym){
-    document.querySelector('nav button[data-tab=upload]').click();
-    toast('Belum ada data — silakan upload file Excel dulu.');
+    $('#rKpi').innerHTML = '';
+    $('#rDiff').innerHTML = '';
+    $('#rWarn').innerHTML = '';
+    $('#rTable').innerHTML = `<tr><td class="t">Belum ada data untuk <b>${plantLabel(p)}</b> — silakan upload file atau tambahkan Master Part.</td></tr>`;
     return;
   }
   sel.value = boot.ym;
@@ -679,6 +727,7 @@ async function init(){
 /* ============ RESUME BULANAN ============ */
 async function loadMonth(){
   const ym = $('#rMonth').value;
+  if (!ym) return;
   $('#rTable').innerHTML = '<tr><td class="t">Memuat…</td></tr>';
   let data;
   try { data = await cachedApi('getMonthData', ym); } catch(e){ toast('Error: ' + e.message); return; }
@@ -701,8 +750,8 @@ document.querySelectorAll('#rMode button').forEach(b => b.onclick = () => {
 function unmappedWarn(un, el){
   const o = Object.entries(un.order || {}), i = Object.entries(un.intacs || {});
   const parts = [];
-  if (o.length) parts.push(`<div class="warn"><b>Part ada di Data Order tapi belum ada di Master Part (${o.length} item):</b> ${o.map(([k,v]) => `${esc(k)} (${fmt(v)} pcs)`).join(', ')}. Tambahkan di tab Master Part agar ikut terhitung.</div>`);
-  if (i.length) parts.push(`<div class="warn"><b>ItemNo Intacs yang belum ada di Master Part (${i.length} item):</b> ${i.map(([k,v]) => `${esc(k)} (${fmt(v)} pcs)`).join(', ')}.</div>`);
+  if (o.length) parts.push(`<div class="warn"><b>Part ada di Data Order (${plantLabel(window.ACTIVE_PLANT)}) tapi belum ada di Master Part (${o.length} item):</b> ${o.map(([k,v]) => `${esc(k)} (${fmt(v)} pcs)`).join(', ')}. Tambahkan di tab Master Part agar ikut terhitung.</div>`);
+  if (i.length) parts.push(`<div class="warn"><b>ItemNo Intacs (${plantLabel(window.ACTIVE_PLANT)}) yang belum ada di Master Part (${i.length} item):</b> ${i.map(([k,v]) => `${esc(k)} (${fmt(v)} pcs)`).join(', ')}.</div>`);
   el.innerHTML = parts.join('');
 }
 
@@ -758,7 +807,6 @@ function renderMonth(){
     return { w, isWk: w === 0 || w === 6, dt: `${ym}-${pad(d + 1)}` };
   });
   const sum = a => a.reduce((x,y) => x+y, 0);
-
   const manByDt = new Map((M.doDay || []).map(e => [e.dt, e]));
 
   let tO = 0, tI = 0, cek = 0;
@@ -840,13 +888,9 @@ function applyResumeFreeze(){
   if (!ths.length) return;
   const lefts = [];
   let acc = 0;
-  ths.forEach(th => {
-    lefts.push(acc);
-    acc += th.getBoundingClientRect().width;
-  });
+  ths.forEach(th => { lefts.push(acc); acc += th.getBoundingClientRect().width; });
   tbl.querySelectorAll('tr').forEach(tr => {
-    const cells = tr.querySelectorAll('.frz');
-    cells.forEach((cell, idx) => {
+    tr.querySelectorAll('.frz').forEach((cell, idx) => {
       if (lefts[idx] !== undefined) cell.style.left = lefts[idx] + 'px';
     });
   });
@@ -863,7 +907,7 @@ $('#rCsv').onclick = () => {
   const csv = lines.map(l => l.map(v => '"' + String(v).replace(/"/g,'""') + '"').join(',')).join('\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], {type:'text/csv'}));
-  a.download = `resume_${ym}.csv`; a.click();
+  a.download = `resume_${window.ACTIVE_PLANT}_${ym}.csv`; a.click();
 };
 
 /* ============ HARIAN ============ */
@@ -908,21 +952,6 @@ function cekAnalysis(r, g){
   return out;
 }
 
-function cekNote(r, a){
-  if (r.status !== 'CEK') return '';
-  const brk = a.parts.map(x => `C${x.c}: ${fmt(x.q)}`).join(' + ');
-  if (!r.order) return `Ada DO Intacs ${fmt(r.intacs)} pcs, tetapi tidak ada order pada tanggal ini.`;
-  if (!r.intacs) return `Belum ada DO Intacs. Order ${fmt(r.order)} pcs (${brk}).`;
-  if (r.diff < 0){
-    let t = `Order ${fmt(r.order)} (${brk}), Intacs ${fmt(r.intacs)} → kurang ${fmt(-r.diff)} pcs.`;
-    if (a.missing.size) t += ` Kemungkinan Cycle ${[...a.missing].join(', ')} belum masuk.`;
-    else if (a.ambiguous) t += ' Qty Intacs cocok dengan lebih dari satu kombinasi cycle, cek manual.';
-    else t += ' Qty Intacs tidak sama dengan kombinasi cycle mana pun (kemungkinan kiriman sebagian).';
-    return t;
-  }
-  return `Order ${fmt(r.order)} (${brk}), Intacs ${fmt(r.intacs)} → lebih ${fmt(r.diff)} pcs dari order.`;
-}
-
 function splitDo(s){ return String(s || '').split(/[,;\s]+/).map(x => x.trim().toUpperCase()).filter(Boolean); }
 
 function cycleView(r, g){
@@ -947,25 +976,6 @@ function cycleStatuses(g){
     if (!hasDo) return order ? 'ISI DO' : '-';
     return bad ? 'CEK' : 'OK';
   });
-}
-
-function noteFor(r, g, a){
-  const cv = r._cv || [];
-  if (!cv.some(v => v.hasDo)) return cekNote(r, a);
-  const notes = [], noDo = [];
-  cv.forEach(v => {
-    if (!v.hasDo){ if (v.order) noDo.push(v.c); return; }
-    if (v.order !== v.intacs){
-      const d = v.intacs - v.order;
-      notes.push(`Cycle ${v.c} (${v.no}): order ${fmt(v.order)}, Intacs ${fmt(v.intacs)} → ${d < 0 ? 'kurang' : 'lebih'} ${fmt(Math.abs(d))} pcs`);
-    }
-  });
-  if (noDo.length) notes.push(`Cycle ${noDo.join(', ')} belum diisi No DO`);
-  const used = new Set(); cv.forEach(v => v.dos.forEach(d => used.add(d)));
-  const loose = (r.dos || []).filter(d => !used.has(String(d.no).toUpperCase()));
-  const looseQty = loose.reduce((s, d) => s + d.qty, 0);
-  if (looseQty) notes.push(`Intacs ${fmt(looseQty)} pcs dari DO yang belum dipetakan ke cycle (${loose.map(d => d.no).join(', ')})`);
-  return notes.length ? notes.join('. ') + '.' : (r.status === 'CEK' ? cekNote(r, a) : '');
 }
 
 function renderDaily(){
@@ -1013,7 +1023,7 @@ function renderDaily(){
       const x = (DAILY.doInput || []).find(e => e.dock === g.dock && String(e.cycle) === String(c.c));
       const st = cst[ci];
       const cls = st === 'OK' ? 'ok' : st === 'CEK' ? 'cek' : st === 'ISI DO' ? 'unbilled' : 'dash';
-      html += `<td class="c doCell"><input class="doin" data-scope="DOCK" data-dt="${esc(DAILY.date)}" data-dock="${esc(g.dock)}" data-cycle="${c.c}" value="${esc(x ? x.no : '')}" placeholder="No DO" title="No DO Dock ${esc(g.dock)} Cycle ${c.c} (boleh lebih dari satu, pisahkan dengan koma)"></td>` +
+      html += `<td class="c doCell"><input class="doin" data-scope="DOCK" data-dt="${esc(DAILY.date)}" data-dock="${esc(g.dock)}" data-cycle="${c.c}" value="${esc(x ? x.no : '')}" placeholder="No DO" title="No DO Dock ${esc(g.dock)} Cycle ${c.c}"></td>` +
               `<td class="${cls}">${st}</td>`;
     });
     html += '<td colspan="4"></td></tr></tbody></table></div>';
@@ -1067,11 +1077,8 @@ document.addEventListener('change', async e => {
   }
 });
 
-/* ============ REKAPAN (17 KOLOM PERSIS EXCEL) ============ */
-let REKAP_ROWS = [];
-let REKAP_FILTERED = [];
-let REKAP_SRC = null;
-let REKAP_LIMIT = PAGE;
+/* ============ REKAPAN ============ */
+let REKAP_ROWS = [], REKAP_FILTERED = [], REKAP_SRC = null, REKAP_LIMIT = PAGE;
 
 async function loadRekap(){
   const k = $('#kMonth'), r = $('#rMonth'), cur = k.value;
@@ -1095,23 +1102,15 @@ async function loadRekap(){
     }
     REKAP_LIMIT = PAGE;
     renderRekap();
-  } catch(e){
-    toast('Error memuat rekapan: ' + e.message);
-  }
+  } catch(e){ toast('Error memuat rekapan: ' + e.message); }
 }
 
 function populateRekapFilters(){
   const uniqSorted = arr => [...new Set(arr.filter(Boolean))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-
-  const dates  = uniqSorted(REKAP_ROWS.map(x => x.dd));
-  const docks  = uniqSorted(REKAP_ROWS.map(x => x.dock));
-  const cycles = uniqSorted(REKAP_ROWS.map(x => x.cycle));
-  const dos    = uniqSorted(REKAP_ROWS.map(x => x.doIntacs));
-
-  $('#kDate').innerHTML  = '<option value="">Semua Tanggal</option>' + dates.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
-  $('#kDock').innerHTML  = '<option value="">Semua</option>' + docks.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
-  $('#kCycle').innerHTML = '<option value="">Semua</option>' + cycles.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
-  $('#kDo').innerHTML    = '<option value="">Semua</option>' + dos.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+  $('#kDate').innerHTML  = '<option value="">Semua Tanggal</option>' + uniqSorted(REKAP_ROWS.map(x => x.dd)).map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+  $('#kDock').innerHTML  = '<option value="">Semua</option>' + uniqSorted(REKAP_ROWS.map(x => x.dock)).map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+  $('#kCycle').innerHTML = '<option value="">Semua</option>' + uniqSorted(REKAP_ROWS.map(x => x.cycle)).map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+  $('#kDo').innerHTML    = '<option value="">Semua</option>' + uniqSorted(REKAP_ROWS.map(x => x.doIntacs)).map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
 }
 
 const renderRekapReset = () => { REKAP_LIMIT = PAGE; renderRekap(); };
@@ -1131,18 +1130,11 @@ function formatDlvShort(ymd){
 }
 
 function renderRekap(){
-  const fDate  = $('#kDate').value;
-  const fDock  = $('#kDock').value;
-  const fCycle = $('#kCycle').value;
-  const fDo    = $('#kDo').value;
-  const fDup   = $('#kDup').value;
-  const q      = $('#kSearch').value.trim().toLowerCase();
+  const fDate = $('#kDate').value, fDock = $('#kDock').value, fCycle = $('#kCycle').value, fDo = $('#kDo').value, fDup = $('#kDup').value;
+  const q = $('#kSearch').value.trim().toLowerCase();
 
   const uniqCnt = new Map();
-  REKAP_ROWS.forEach(r => {
-    const u = r.uniqFull || '';
-    if (u) uniqCnt.set(u, (uniqCnt.get(u) || 0) + 1);
-  });
+  REKAP_ROWS.forEach(r => { const u = r.uniqFull || ''; if (u) uniqCnt.set(u, (uniqCnt.get(u) || 0) + 1); });
 
   REKAP_FILTERED = REKAP_ROWS.filter(r => {
     const isDup = (uniqCnt.get(r.uniqFull) || 0) > 1;
@@ -1167,74 +1159,29 @@ function renderRekap(){
     `<div class="kpi"><div class="l">Total Kanban (Kbn)</div><div class="v">${fmt(totKbn)}</div></div>` +
     `<div class="kpi ${dupRows ? 'bad' : 'good'}"><div class="l">UNIQ Double (Merah)</div><div class="v">${fmt(dupRows)} baris</div></div>`;
 
-  if (!REKAP_FILTERED.length){
-    $('#kTable').innerHTML = '<tr><td class="t">Tidak ada data yang cocok dengan filter.</td></tr>';
-    return;
-  }
+  if (!REKAP_FILTERED.length){ $('#kTable').innerHTML = '<tr><td class="t">Tidak ada data yang cocok dengan filter.</td></tr>'; return; }
 
   const out = [
-    '<thead><tr>' +
-    '<th class="c sticky1">No</th>' +
-    '<th class="c">DD</th>' +
-    '<th class="c">Uniq</th>' +
-    '<th class="c">Time</th>' +
-    '<th class="c">Dlv Date</th>' +
-    '<th class="t">Part No</th>' +
-    '<th class="t">Part Name</th>' +
-    '<th class="c">Manifest</th>' +
-    '<th class="c">Order No</th>' +
-    '<th class="c">Dock</th>' +
-    '<th class="c">P-Lane</th>' +
-    '<th class="c">Cycle</th>' +
-    '<th>SNP</th>' +
-    '<th>Order</th>' +
-    '<th>Kbn</th>' +
-    '<th class="t">DO Intacs</th>' +
-    '<th class="c">Uniq</th>' +
-    '<th class="t">UNIQ</th>' +
-    '</tr></thead><tbody>'
+    '<thead><tr><th class="c sticky1">No</th><th class="c">DD</th><th class="c">Uniq</th><th class="c">Time</th><th class="c">Dlv Date</th>' +
+    '<th class="t">Part No</th><th class="t">Part Name</th><th class="c">Manifest</th><th class="c">Order No</th><th class="c">Dock</th>' +
+    '<th class="c">P-Lane</th><th class="c">Cycle</th><th>SNP</th><th>Order</th><th>Kbn</th><th class="t">DO Intacs</th><th class="c">Uniq</th><th class="t">UNIQ</th></tr></thead><tbody>'
   ];
 
   const shownRows = REKAP_FILTERED.slice(0, REKAP_LIMIT);
   shownRows.forEach((r, idx) => {
     const isDup = (uniqCnt.get(r.uniqFull) || 0) > 1;
-    const dupAttr = isDup ? ' class="dupRow" title="UNIQ Double pada Data Order"' : '';
     out.push(
-      `<tr${dupAttr}>` +
-      `<td class="c sticky1">${idx + 1}</td>` +
-      `<td class="c">${esc(r.dd)}</td>` +
-      `<td class="c">${esc(r.uniqDate)}</td>` +
-      `<td class="c">${esc(r.time)}</td>` +
-      `<td class="c">${esc(formatDlvShort(r.dlvDate))}</td>` +
-      `<td class="t">${esc(r.partNo)}</td>` +
-      `<td class="t">${esc(r.partName)}</td>` +
-      `<td class="c">${esc(r.manifest)}</td>` +
-      `<td class="c">${esc(r.orderNo)}</td>` +
-      `<td class="c">${esc(r.dock)}</td>` +
-      `<td class="c">${esc(r.plane)}</td>` +
-      `<td class="c">${esc(r.cycle)}</td>` +
-      `<td>${fmt(r.snp)}</td>` +
-      `<td><b>${fmt(r.order)}</b></td>` +
-      `<td>${fmt(r.kbn)}</td>` +
-      `<td class="t">${esc(r.doIntacs)}</td>` +
-      `<td class="c">${esc(r.uniq)}</td>` +
-      `<td class="t"><b>${esc(r.uniqFull)}</b>${isDup ? ' ⚠' : ''}</td>` +
-      `</tr>`
+      `<tr${isDup ? ' class="dupRow" title="UNIQ Double pada Data Order"' : ''}>` +
+      `<td class="c sticky1">${idx + 1}</td><td class="c">${esc(r.dd)}</td><td class="c">${esc(r.uniqDate)}</td><td class="c">${esc(r.time)}</td>` +
+      `<td class="c">${esc(formatDlvShort(r.dlvDate))}</td><td class="t">${esc(r.partNo)}</td><td class="t">${esc(r.partName)}</td>` +
+      `<td class="c">${esc(r.manifest)}</td><td class="c">${esc(r.orderNo)}</td><td class="c">${esc(r.dock)}</td><td class="c">${esc(r.plane)}</td>` +
+      `<td class="c">${esc(r.cycle)}</td><td>${fmt(r.snp)}</td><td><b>${fmt(r.order)}</b></td><td>${fmt(r.kbn)}</td>` +
+      `<td class="t">${esc(r.doIntacs)}</td><td class="c">${esc(r.uniq)}</td><td class="t"><b>${esc(r.uniqFull)}</b>${isDup ? ' ⚠' : ''}</td></tr>`
     );
   });
 
   if (shownRows.length < REKAP_FILTERED.length) out.push(moreRow(18, shownRows.length, REKAP_FILTERED.length, 'moreRekap'));
-
-  out.push(
-    `<tr class="tot rekapTot">` +
-    `<td class="t sticky1" colspan="2">Total</td>` +
-    `<td colspan="11"></td>` +
-    `<td>${fmt(totOrder)}</td>` +
-    `<td>${fmt(totKbn)}</td>` +
-    `<td colspan="3"></td>` +
-    `</tr></tbody>`
-  );
-
+  out.push(`<tr class="tot rekapTot"><td class="t sticky1" colspan="2">Total</td><td colspan="11"></td><td>${fmt(totOrder)}</td><td>${fmt(totKbn)}</td><td colspan="3"></td></tr></tbody>`);
   $('#kTable').innerHTML = out.join('');
 }
 
@@ -1242,63 +1189,24 @@ $('#kExcel').onclick = () => {
   if (!needXlsx()) return;
   if (!REKAP_FILTERED.length) return toast('Tidak ada data untuk di-export.');
   const ym = $('#kMonth').value || 'rekap';
-
-  const wsData = [
-    ['DD', 'Uniq', 'Time', 'Dlv Date', 'Part No', 'Part Name', 'Manifest', 'Order No', 'Dock', 'P-Lane', 'Cycle', 'SNP', 'Order', 'Kbn', 'DO Intacs', 'Uniq', 'UNIQ']
-  ];
-
-  REKAP_FILTERED.forEach(r => {
-    wsData.push([
-      r.dd,
-      r.uniqDate,
-      r.time,
-      formatDlvShort(r.dlvDate),
-      r.partNo,
-      r.partName,
-      r.manifest,
-      r.orderNo,
-      r.dock,
-      r.plane,
-      r.cycle,
-      r.snp,
-      r.order,
-      r.kbn,
-      r.doIntacs,
-      r.uniq,
-      r.uniqFull
-    ]);
-  });
-
+  const wsData = [['DD', 'Uniq', 'Time', 'Dlv Date', 'Part No', 'Part Name', 'Manifest', 'Order No', 'Dock', 'P-Lane', 'Cycle', 'SNP', 'Order', 'Kbn', 'DO Intacs', 'Uniq', 'UNIQ']];
+  REKAP_FILTERED.forEach(r => wsData.push([r.dd, r.uniqDate, r.time, formatDlvShort(r.dlvDate), r.partNo, r.partName, r.manifest, r.orderNo, r.dock, r.plane, r.cycle, r.snp, r.order, r.kbn, r.doIntacs, r.uniq, r.uniqFull]));
   const ws = XLSX.utils.aoa_to_sheet(wsData);
-  ws['!cols'] = [
-    {wch:12},{wch:14},{wch:10},{wch:12},{wch:16},{wch:34},
-    {wch:13},{wch:13},{wch:7},{wch:8},{wch:7},{wch:7},
-    {wch:9},{wch:7},{wch:18},{wch:8},{wch:22}
-  ];
-
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, 'Rekapan');
-  XLSX.writeFile(wb, `Rekapan_TMMIN_${ym}.xlsx`);
+  XLSX.writeFile(wb, `Rekapan_TMMIN_${window.ACTIVE_PLANT}_${ym}.xlsx`);
 };
 
-/* ============ CLOSING AKUNTING (INVOICE TMMIN ⇄ REKAPAN & INTACS) ============ */
-let CLOSING_BASE = null;
-let CLOSING_INV_ROWS = [];
-let CLOSING_INV_NAME = '';
-let CLOSING_MERGED = [];
-let CLOSING_FILTERED = [];
-let CLOSING_LIMIT = PAGE;
+/* ============ CLOSING AKUNTING ============ */
+let CLOSING_BASE = null, CLOSING_INV_ROWS = [], CLOSING_INV_NAME = '', CLOSING_MERGED = [], CLOSING_FILTERED = [], CLOSING_LIMIT = PAGE;
 
 async function initClosingTab(){
   const c = $('#cMonth'), r = $('#rMonth'), cur = c.value;
   if (c.innerHTML !== r.innerHTML) c.innerHTML = r.innerHTML;
   c.value = (cur && [...c.options].some(o => o.value === cur)) ? cur : r.value;
   if (!c.value) return;
-  if (!CLOSING_BASE || CLOSING_BASE.ym !== c.value){
-    await loadClosingBase();
-  } else if (CLOSING_INV_ROWS.length){
-    reconcileClosing();
-  }
+  if (!CLOSING_BASE || CLOSING_BASE.ym !== c.value || CLOSING_BASE.plant !== window.ACTIVE_PLANT) await loadClosingBase();
+  else if (CLOSING_INV_ROWS.length) reconcileClosing();
 }
 
 async function loadClosingBase(){
@@ -1317,17 +1225,11 @@ async function loadClosingBase(){
       CLOSING_INV_NAME = saved.fileName || 'Database';
       reconcileClosing();
     } else {
-      CLOSING_INV_ROWS = [];
-      CLOSING_INV_NAME = '';
-      CLOSING_MERGED = [];
-      $('#cKpi').innerHTML = '';
-      $('#cFileBadge').innerHTML = '';
-      $('#cExcel').disabled = true;
-      $('#cTable').innerHTML = `<tr><td class="t">Database <b>${monthLabel(ym)}</b> siap (${fmt(CLOSING_BASE.rekap.length)} baris rekapan). Silakan pilih file <b>Detail TMMIN INVA-*.xlsx</b> untuk mencocokkan.</td></tr>`;
+      CLOSING_INV_ROWS = []; CLOSING_INV_NAME = ''; CLOSING_MERGED = [];
+      $('#cKpi').innerHTML = ''; $('#cFileBadge').innerHTML = ''; $('#cExcel').disabled = true;
+      $('#cTable').innerHTML = `<tr><td class="t">Database <b>${plantLabel(window.ACTIVE_PLANT)} · ${monthLabel(ym)}</b> siap (${fmt(CLOSING_BASE.rekap.length)} baris rekapan). Silakan pilih file <b>Detail TMMIN INVA-*.xlsx</b>.</td></tr>`;
     }
-  } catch(e){
-    toast('Gagal memuat database closing: ' + e.message);
-  }
+  } catch(e){ toast('Gagal memuat database closing: ' + e.message); }
 }
 
 const renderClosingReset = () => { CLOSING_LIMIT = PAGE; renderClosingTable(); };
@@ -1339,134 +1241,69 @@ $('#cSearch').oninput  = debounce(renderClosingReset);
 
 function parseInvDateToYmd(val){
   if (!val) return '';
-  if (val instanceof Date && !isNaN(val.getTime())){
-    return `${val.getFullYear()}-${pad(val.getMonth()+1)}-${pad(val.getDate())}`;
-  }
+  if (val instanceof Date && !isNaN(val.getTime())) return `${val.getFullYear()}-${pad(val.getMonth()+1)}-${pad(val.getDate())}`;
   const s = String(val).trim();
   const monMap = { jan:'01', feb:'02', mar:'03', apr:'04', may:'05', mei:'05', jun:'06', jul:'07', aug:'08', agu:'08', sep:'09', oct:'10', okt:'10', nov:'11', dec:'12', des:'12' };
   const m = s.match(/^(\d{1,2})[-/\s]([A-Za-z]{3})[-/\s](\d{4})/);
-  if (m && monMap[m[2].toLowerCase()]){
-    return `${m[3]}-${monMap[m[2].toLowerCase()]}-${pad(m[1])}`;
-  }
+  if (m && monMap[m[2].toLowerCase()]) return `${m[3]}-${monMap[m[2].toLowerCase()]}-${pad(m[1])}`;
   return normDateStr(val, false);
 }
 
 $('#cFile').onchange = async e => {
-  const f = e.target.files[0];
-  if (!f) return;
+  const f = e.target.files[0]; if (!f) return;
   if (!needXlsx()) { e.target.value = ''; return; }
   try {
     const wb = XLSX.read(await f.arrayBuffer(), { type: 'array' });
     const shName = wb.SheetNames.find(s => s.toLowerCase().includes('upload')) || wb.SheetNames[0];
     const aoa = XLSX.utils.sheet_to_json(wb.Sheets[shName], { header: 1, raw: true, defval: null });
-
     let hdrIdx = -1;
     for (let i = 0; i < Math.min(aoa.length, 25); i++){
       const rowStr = (aoa[i] || []).map(c => String(c || '').toLowerCase()).join('|');
-      if (rowStr.includes('invoice number') && rowStr.includes('gr/sa number')){
-        hdrIdx = i;
-        break;
-      }
+      if (rowStr.includes('invoice number') && rowStr.includes('gr/sa number')){ hdrIdx = i; break; }
     }
-    if (hdrIdx < 0){
-      return toast('Format file tidak dikenali. Pastikan menggunakan file Detail TMMIN INVA-*.xlsx');
-    }
-
+    if (hdrIdx < 0) return toast('Format file tidak dikenali. Pastikan menggunakan file Detail TMMIN INVA-*.xlsx');
     const hdrs = aoa[hdrIdx].map(c => String(c || '').toLowerCase().replace(/\s+/g, ' ').trim());
     const colOf = hint => hdrs.findIndex(h => h.includes(hint));
-
-    const cInv    = colOf('invoice number');
-    const cMan    = colOf('gr/sa number');
-    const cGrDt   = colOf('gr/sa date');
-    const cPo     = colOf('po number');
-    const cMat    = colOf('material number');
-    const cDesc   = colOf('material / service description');
-    const cQty    = colOf('gr qty');
-    const cPrice  = colOf('price per uom');
-    const cAmount = colOf('total amount');
-    const cDock   = colOf('dock code');
-    const cSuffix = colOf('part color suffix');
+    const cInv = colOf('invoice number'), cMan = colOf('gr/sa number'), cGrDt = colOf('gr/sa date'), cPo = colOf('po number');
+    const cMat = colOf('material number'), cDesc = colOf('material / service description'), cQty = colOf('gr qty');
+    const cPrice = colOf('price per uom'), cAmount = colOf('total amount'), cDock = colOf('dock code'), cSuffix = colOf('part color suffix');
 
     const parsed = [];
     for (let i = hdrIdx + 1; i < aoa.length; i++){
-      const r = aoa[i];
-      if (!r) continue;
-      const man = txt(r[cMan]);
-      const mat = txt(r[cMat]);
+      const r = aoa[i]; if (!r) continue;
+      const man = txt(r[cMan]), mat = txt(r[cMat]);
       if (!man || !mat) continue;
-
-      const suffix = cSuffix >= 0 ? txt(r[cSuffix]) : '';
-      const partNo = mat + suffix;
-      const grDate = parseInvDateToYmd(r[cGrDt]);
-
       parsed.push({
-        invoiceNo: txt(r[cInv]),
-        manifest: man,
-        grDate: grDate,
-        poNumber: cPo >= 0 ? txt(r[cPo]) : '',
-        partNo: partNo,
-        partName: cDesc >= 0 ? txt(r[cDesc]) : '',
-        dock: cDock >= 0 ? txt(r[cDock]) : '',
-        qty: num(r[cQty]),
-        price: cPrice >= 0 ? num(r[cPrice]) : 0,
-        amount: cAmount >= 0 ? num(r[cAmount]) : 0
+        invoiceNo: txt(r[cInv]), manifest: man, grDate: parseInvDateToYmd(r[cGrDt]),
+        poNumber: cPo >= 0 ? txt(r[cPo]) : '', partNo: mat + (cSuffix >= 0 ? txt(r[cSuffix]) : ''),
+        partName: cDesc >= 0 ? txt(r[cDesc]) : '', dock: cDock >= 0 ? txt(r[cDock]) : '',
+        qty: num(r[cQty]), price: cPrice >= 0 ? num(r[cPrice]) : 0, amount: cAmount >= 0 ? num(r[cAmount]) : 0
       });
     }
-
-    if (!parsed.length){
-      return toast('Tidak ada baris transaksi ditemukan di file Invoice.');
-    }
-
+    if (!parsed.length) return toast('Tidak ada baris transaksi ditemukan di file Invoice.');
     const ymCount = {};
-    parsed.forEach(p => {
-      if (p.grDate && p.grDate.length >= 7){
-        const ym = p.grDate.slice(0, 7);
-        ymCount[ym] = (ymCount[ym] || 0) + 1;
-      }
-    });
+    parsed.forEach(p => { if (p.grDate && p.grDate.length >= 7){ const ym = p.grDate.slice(0, 7); ymCount[ym] = (ymCount[ym] || 0) + 1; } });
     const topYm = Object.keys(ymCount).sort((a, b) => ymCount[b] - ymCount[a])[0];
     const cSel = $('#cMonth');
-    if (topYm && [...cSel.options].some(o => o.value === topYm)){
-      cSel.value = topYm;
-    }
+    if (topYm && [...cSel.options].some(o => o.value === topYm)) cSel.value = topYm;
 
-    toast('Menyimpan data Invoice GR ke database…');
+    toast(`Menyimpan data Invoice GR (${plantLabel(window.ACTIVE_PLANT)}) ke database…`);
     await api('saveClosingInvoice', cSel.value, f.name, parsed);
     dropCache(['getClosingInvoiceSaved']);
     await loadClosingBase();
     e.target.value = '';
     toast(`File ${f.name} berhasil disimpan (${fmt(parsed.length)} baris).`, 3500, 'success');
-  } catch(err){
-    toast('Gagal membaca/menyimpan file Invoice: ' + err.message);
-  }
+  } catch(err){ toast('Gagal membaca/menyimpan file Invoice: ' + err.message); }
 };
 
 function reconcileClosing(){
   if (!CLOSING_BASE) return;
-  const rekap = CLOSING_BASE.rekap || [];
-  const idByPart = CLOSING_BASE.idByPart || {};
-  const intacsQtyMap = CLOSING_BASE.intacsQtyMap || {};
-  const intacsDoMap = CLOSING_BASE.intacsDoMap || {};
-
+  const rekap = CLOSING_BASE.rekap || [], idByPart = CLOSING_BASE.idByPart || {}, intacsQtyMap = CLOSING_BASE.intacsQtyMap || {}, intacsDoMap = CLOSING_BASE.intacsDoMap || {};
   const rekMap = new Map();
   rekap.forEach(r => {
     const key = `${r.manifest}|${r.partNo}`;
     let g = rekMap.get(key);
-    if (!g){
-      g = {
-        key,
-        manifest: r.manifest,
-        partNo: r.partNo,
-        partName: r.partName,
-        dock: r.dock,
-        dlvDate: r.ymd,
-        orderNo: r.orderNo,
-        cycleSet: new Set(),
-        doSet: new Set(),
-        qtyRekap: 0
-      };
-      rekMap.set(key, g);
-    }
+    if (!g){ g = { key, manifest: r.manifest, partNo: r.partNo, partName: r.partName, dock: r.dock, dlvDate: r.ymd, orderNo: r.orderNo, cycleSet: new Set(), doSet: new Set(), qtyRekap: 0 }; rekMap.set(key, g); }
     g.qtyRekap += r.order;
     if (r.cycle) g.cycleSet.add(r.cycle);
     if (r.doIntacs) r.doIntacs.split(',').map(s => s.trim()).filter(Boolean).forEach(d => g.doSet.add(d));
@@ -1476,124 +1313,52 @@ function reconcileClosing(){
   CLOSING_INV_ROWS.forEach(r => {
     const key = `${r.manifest}|${r.partNo}`;
     let g = invMap.get(key);
-    if (!g){
-      g = {
-        key,
-        manifest: r.manifest,
-        partNo: r.partNo,
-        partName: r.partName,
-        dock: r.dock,
-        grDate: r.grDate,
-        poNumber: r.poNumber,
-        invSet: new Set(),
-        qtyInv: 0,
-        price: r.price,
-        amountInv: 0
-      };
-      invMap.set(key, g);
-    }
-    g.qtyInv += r.qty;
-    g.amountInv += r.amount;
+    if (!g){ g = { key, manifest: r.manifest, partNo: r.partNo, partName: r.partName, dock: r.dock, grDate: r.grDate, poNumber: r.poNumber, invSet: new Set(), qtyInv: 0, price: r.price, amountInv: 0 }; invMap.set(key, g); }
+    g.qtyInv += r.qty; g.amountInv += r.amount;
     if (!g.price && r.price) g.price = r.price;
     if (r.invoiceNo) g.invSet.add(r.invoiceNo);
   });
 
-  const allKeys = new Set([...rekMap.keys(), ...invMap.keys()]);
-  const merged = [];
-
+  const allKeys = new Set([...rekMap.keys(), ...invMap.keys()]), merged = [];
   allKeys.forEach(key => {
-    const rk = rekMap.get(key);
-    const iv = invMap.get(key);
-
-    const manifest = (rk && rk.manifest) || (iv && iv.manifest) || '';
-    const partNo   = (rk && rk.partNo)   || (iv && iv.partNo)   || '';
-    const partName = (rk && rk.partName) || (iv && iv.partName) || '';
-    const dock     = (rk && rk.dock)     || (iv && iv.dock)     || (CLOSING_BASE.dockByPart[partNo] || '');
-    const dlvDate  = (rk && rk.dlvDate)  || '';
-    const grDate   = (iv && iv.grDate)   || '';
-    const refDate  = dlvDate || grDate;
-
-    const qtyRekap = rk ? rk.qtyRekap : 0;
-    const qtyInv   = iv ? iv.qtyInv   : 0;
-    const diffQty  = qtyInv - qtyRekap;
-
-    const price    = iv ? iv.price : 0;
-    const amountInv = iv ? iv.amountInv : 0;
-    const estAmountRekap = price ? qtyRekap * price : 0;
-    const diffAmount = price ? (amountInv - estAmountRekap) : 0;
-
-    const idInv = idByPart[partNo] || '';
-    const intacsKey = (refDate && idInv) ? `${refDate}|${idInv}` : '';
-    const qtyIntacsDay = intacsKey ? (intacsQtyMap[intacsKey] || 0) : 0;
-
+    const rk = rekMap.get(key), iv = invMap.get(key);
+    const manifest = (rk && rk.manifest) || (iv && iv.manifest) || '', partNo = (rk && rk.partNo) || (iv && iv.partNo) || '';
+    const partName = (rk && rk.partName) || (iv && iv.partName) || '', dock = (rk && rk.dock) || (iv && iv.dock) || (CLOSING_BASE.dockByPart[partNo] || '');
+    const dlvDate = (rk && rk.dlvDate) || '', grDate = (iv && iv.grDate) || '', refDate = dlvDate || grDate;
+    const qtyRekap = rk ? rk.qtyRekap : 0, qtyInv = iv ? iv.qtyInv : 0, diffQty = qtyInv - qtyRekap;
+    const price = iv ? iv.price : 0, amountInv = iv ? iv.amountInv : 0, diffAmount = price ? (amountInv - qtyRekap * price) : 0;
+    const idInv = idByPart[partNo] || '', intacsKey = (refDate && idInv) ? `${refDate}|${idInv}` : '';
     const doSet = new Set(rk ? [...rk.doSet] : []);
-    if (intacsKey && intacsDoMap[intacsKey]){
-      Object.keys(intacsDoMap[intacsKey]).forEach(d => doSet.add(d));
-    }
-    const doList = [...doSet].sort();
-    const noDo = doList.join(', ');
-
+    if (intacsKey && intacsDoMap[intacsKey]) Object.keys(intacsDoMap[intacsKey]).forEach(d => doSet.add(d));
+    const doList = [...doSet].sort(), noDo = doList.join(', ');
     let status = 'BALANCE';
-    if (rk && !iv){
-      status = 'BELUM DITAGIH';
-    } else if (!rk && iv){
-      status = 'EXTRA INVOICE';
-    } else if (diffQty !== 0){
-      status = 'SELISIH QTY';
-    }
-
+    if (rk && !iv) status = 'BELUM DITAGIH';
+    else if (!rk && iv) status = 'EXTRA INVOICE';
+    else if (diffQty !== 0) status = 'SELISIH QTY';
     const invoiceNo = iv ? [...iv.invSet].join(', ') : '-';
     merged.push({
-      invoiceNo,
-      dlvDate,
-      grDate,
-      dock,
-      cycle: rk ? [...rk.cycleSet].sort().join(', ') : '',
-      manifest,
-      orderNo: (rk && rk.orderNo) || (iv && iv.poNumber) || '',
-      partNo,
-      partName,
-      noDo,
-      dos: doList,
-      qtyRekap,
-      qtyIntacsDay,
-      qtyInv,
-      diffQty,
-      price,
-      amountInv,
-      diffAmount,
-      status,
+      invoiceNo, dlvDate, grDate, dock, cycle: rk ? [...rk.cycleSet].sort().join(', ') : '', manifest,
+      orderNo: (rk && rk.orderNo) || (iv && iv.poNumber) || '', partNo, partName, noDo, dos: doList,
+      qtyRekap, qtyInv, diffQty, price, amountInv, diffAmount, status,
       _h: `${invoiceNo} ${manifest} ${partNo} ${partName} ${noDo} ${dock} ${status}`.toLowerCase()
     });
   });
 
   const prio = { 'SELISIH QTY': 1, 'BELUM DITAGIH': 2, 'EXTRA INVOICE': 3, 'BALANCE': 4 };
-  merged.sort((a, b) => {
-    if (prio[a.status] !== prio[b.status]) return prio[a.status] - prio[b.status];
-    const da = a.dlvDate || a.grDate, db = b.dlvDate || b.grDate;
-    if (da !== db) return da < db ? -1 : 1;
-    return a.manifest < b.manifest ? -1 : (a.manifest > b.manifest ? 1 : 0);
-  });
-
+  merged.sort((a, b) => (prio[a.status] - prio[b.status]) || ((a.dlvDate || a.grDate).localeCompare(b.dlvDate || b.grDate)) || a.manifest.localeCompare(b.manifest));
   CLOSING_MERGED = merged;
-
   const docks = [...new Set(merged.map(x => x.dock).filter(Boolean))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
   $('#cDock').innerHTML = '<option value="">Semua</option>' + docks.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
   $('#cExcel').disabled = merged.length === 0;
-
   const invNos = [...new Set(CLOSING_INV_ROWS.map(x => x.invoiceNo).filter(Boolean))].join(', ');
-  $('#cFileBadge').innerHTML = `File aktif: <b>${esc(CLOSING_INV_NAME)}</b> · No Invoice: <b>${esc(invNos)}</b> · Dicocokkan dengan Rekapan <b>${monthLabel(CLOSING_BASE.ym)}</b>`;
-
+  $('#cFileBadge').innerHTML = `File aktif (${plantLabel(window.ACTIVE_PLANT)}): <b>${esc(CLOSING_INV_NAME)}</b> · No Invoice: <b>${esc(invNos)}</b> · Bulan <b>${monthLabel(CLOSING_BASE.ym)}</b>`;
   CLOSING_LIMIT = PAGE;
   renderClosingTable();
 }
 
 function renderClosingTable(){
   if (!CLOSING_MERGED.length) return;
-  const fStatus = $('#cStatus').value;
-  const fDock   = $('#cDock').value;
-  const q       = $('#cSearch').value.trim().toLowerCase();
-
+  const fStatus = $('#cStatus').value, fDock = $('#cDock').value, q = $('#cSearch').value.trim().toLowerCase();
   CLOSING_FILTERED = CLOSING_MERGED.filter(r => {
     if (fStatus === 'DIFF' && r.status === 'BALANCE') return false;
     if (fStatus && fStatus !== 'DIFF' && r.status !== fStatus) return false;
@@ -1602,20 +1367,11 @@ function renderClosingTable(){
     return true;
   });
 
-  let totRekap = 0, totInv = 0, totAmtInv = 0, totDiffAmt = 0;
-  let cntBal = 0, cntDiff = 0, cntUnbilled = 0, cntExtra = 0;
-
+  let totRekap = 0, totInv = 0, totAmtInv = 0, totDiffAmt = 0, cntBal = 0, cntDiff = 0, cntUnbilled = 0, cntExtra = 0;
   CLOSING_FILTERED.forEach(r => {
-    totRekap += r.qtyRekap;
-    totInv += r.qtyInv;
-    totAmtInv += r.amountInv;
-    totDiffAmt += r.diffAmount;
-    if (r.status === 'BALANCE') cntBal++;
-    else if (r.status === 'SELISIH QTY') cntDiff++;
-    else if (r.status === 'BELUM DITAGIH') cntUnbilled++;
-    else if (r.status === 'EXTRA INVOICE') cntExtra++;
+    totRekap += r.qtyRekap; totInv += r.qtyInv; totAmtInv += r.amountInv; totDiffAmt += r.diffAmount;
+    if (r.status === 'BALANCE') cntBal++; else if (r.status === 'SELISIH QTY') cntDiff++; else if (r.status === 'BELUM DITAGIH') cntUnbilled++; else if (r.status === 'EXTRA INVOICE') cntExtra++;
   });
-
   const totDiffQty = totInv - totRekap;
 
   $('#cKpi').innerHTML =
@@ -1623,153 +1379,51 @@ function renderClosingTable(){
     `<div class="kpi"><div class="l">Total Qty Invoice</div><div class="v">${fmt(totInv)} pcs</div></div>` +
     `<div class="kpi ${totDiffQty !== 0 ? 'bad' : 'good'}"><div class="l">Selisih Qty (Inv − Rek)</div><div class="v">${totDiffQty > 0 ? '+' : ''}${fmt(totDiffQty)} pcs</div></div>` +
     `<div class="kpi"><div class="l">Total Tagihan Invoice</div><div class="v">${fmtRp(totAmtInv)}</div></div>` +
-    `<div class="kpi ${cntDiff + cntUnbilled + cntExtra > 0 ? 'warn' : 'good'}"><div class="l">Rincian Item (Manifest×Part)</div><div class="v" style="font-size:13px;line-height:1.45">` +
-      `<span style="color:var(--ok)">✓ Balance: ${fmt(cntBal)}</span> · ` +
-      `<span style="color:var(--cek)">✗ Selisih: ${fmt(cntDiff)}</span><br>` +
-      `<span style="color:#b45309">! Blm Tagih: ${fmt(cntUnbilled)}</span> · ` +
-      `<span style="color:#3730a3">+ Extra Inv: ${fmt(cntExtra)}</span>` +
-    `</div></div>`;
+    `<div class="kpi ${cntDiff + cntUnbilled + cntExtra > 0 ? 'warn' : 'good'}"><div class="l">Rincian Item</div><div class="v" style="font-size:13px;line-height:1.45">` +
+      `<span style="color:var(--ok)">✓ Balance: ${fmt(cntBal)}</span> · <span style="color:var(--cek)">✗ Selisih: ${fmt(cntDiff)}</span><br>` +
+      `<span style="color:#b45309">! Blm Tagih: ${fmt(cntUnbilled)}</span> · <span style="color:#3730a3">+ Extra Inv: ${fmt(cntExtra)}</span></div></div>`;
 
-  if (!CLOSING_FILTERED.length){
-    $('#cTable').innerHTML = '<tr><td class="t">Tidak ada data yang cocok dengan filter.</td></tr>';
-    return;
-  }
+  if (!CLOSING_FILTERED.length){ $('#cTable').innerHTML = '<tr><td class="t">Tidak ada data yang cocok dengan filter.</td></tr>'; return; }
 
-  const out = [
-    '<thead><tr>' +
-    '<th class="c sticky1">No</th>' +
-    '<th class="c">Status</th>' +
-    '<th class="c">No Invoice</th>' +
-    '<th class="c">Tgl Dlv</th>' +
-    '<th class="c">Tgl GR Inv</th>' +
-    '<th class="c">Dock</th>' +
-    '<th class="c">Manifest</th>' +
-    '<th class="t">Part No</th>' +
-    '<th class="t">Part Name</th>' +
-    '<th class="t">No DO Intacs</th>' +
-    '<th>Qty Rekapan</th>' +
-    '<th>Qty Invoice</th>' +
-    '<th>Selisih Qty</th>' +
-    '<th>Harga Satuan</th>' +
-    '<th>Total Amount Inv</th>' +
-    '<th>Selisih Rupiah</th>' +
-    '</tr></thead><tbody>'
-  ];
-
+  const out = ['<thead><tr><th class="c sticky1">No</th><th class="c">Status</th><th class="c">No Invoice</th><th class="c">Tgl Dlv</th><th class="c">Tgl GR Inv</th><th class="c">Dock</th><th class="c">Manifest</th><th class="t">Part No</th><th class="t">Part Name</th><th class="t">No DO Intacs</th><th>Qty Rekapan</th><th>Qty Invoice</th><th>Selisih Qty</th><th>Harga Satuan</th><th>Total Amount Inv</th><th>Selisih Rupiah</th></tr></thead><tbody>'];
   const shownRows = CLOSING_FILTERED.slice(0, CLOSING_LIMIT);
   shownRows.forEach((r, idx) => {
-    const stCls = r.status === 'BALANCE' ? 'ok'
-                : r.status === 'SELISIH QTY' ? 'cek'
-                : r.status === 'BELUM DITAGIH' ? 'unbilled'
-                : 'extrainv';
+    const stCls = r.status === 'BALANCE' ? 'ok' : r.status === 'SELISIH QTY' ? 'cek' : r.status === 'BELUM DITAGIH' ? 'unbilled' : 'extrainv';
     const diffStyle = r.diffQty !== 0 ? ' style="color:var(--cek);font-weight:700"' : '';
     const diffRpStyle = r.diffAmount !== 0 ? ' style="color:var(--cek);font-weight:700"' : '';
-
     const dolist = (r.dos && r.dos.length) ? r.dos : [''];
     dolist.forEach((dn, k) => {
-      const first = k === 0;
-      const dim = ' style="color:#9ca3af"';
-      out.push(
-        `<tr>` +
-        `<td class="c sticky1">${first ? idx + 1 : ''}</td>` +
-        (first ? `<td class="${stCls}">${esc(r.status)}</td>` : `<td class="c"${dim}>↳</td>`) +
-        `<td class="c">${first ? esc(r.invoiceNo) : ''}</td>` +
-        `<td class="c">${first ? esc(r.dlvDate || '-') : ''}</td>` +
-        `<td class="c">${first ? esc(r.grDate || '-') : ''}</td>` +
-        `<td class="c">${first ? esc(r.dock) : ''}</td>` +
-        `<td class="c"${first ? '' : dim}>${first ? '<b>' + esc(r.manifest) + '</b>' : esc(r.manifest)}</td>` +
-        `<td class="t"${first ? '' : dim}>${first ? '<b>' + esc(r.partNo) + '</b>' : esc(r.partNo)}</td>` +
-        `<td class="t">${first ? esc(r.partName) : ''}</td>` +
-        `<td class="t">${esc(dn || '-')}</td>` +
-        (first
-          ? `<td>${fmt(r.qtyRekap)}</td>` +
-            `<td>${fmt(r.qtyInv)}</td>` +
-            `<td${diffStyle}>${r.diffQty > 0 ? '+' : ''}${fmt(r.diffQty)}</td>` +
-            `<td>${r.price ? fmt(r.price) : '-'}</td>` +
-            `<td>${r.amountInv ? fmt(r.amountInv) : '-'}</td>` +
-            `<td${diffRpStyle}>${r.diffAmount ? (r.diffAmount > 0 ? '+' : '') + fmt(r.diffAmount) : '0'}</td>`
-          : `<td></td><td></td><td></td><td></td><td></td><td></td>`) +
-        `</tr>`
-      );
+      const first = k === 0, dim = ' style="color:#9ca3af"';
+      out.push(`<tr><td class="c sticky1">${first ? idx + 1 : ''}</td>${first ? `<td class="${stCls}">${esc(r.status)}</td>` : `<td class="c"${dim}>↳</td>`}<td class="c">${first ? esc(r.invoiceNo) : ''}</td><td class="c">${first ? esc(r.dlvDate || '-') : ''}</td><td class="c">${first ? esc(r.grDate || '-') : ''}</td><td class="c">${first ? esc(r.dock) : ''}</td><td class="c"${first ? '' : dim}>${first ? '<b>' + esc(r.manifest) + '</b>' : esc(r.manifest)}</td><td class="t"${first ? '' : dim}>${first ? '<b>' + esc(r.partNo) + '</b>' : esc(r.partNo)}</td><td class="t">${first ? esc(r.partName) : ''}</td><td class="t">${esc(dn || '-')}</td>${first ? `<td>${fmt(r.qtyRekap)}</td><td>${fmt(r.qtyInv)}</td><td${diffStyle}>${r.diffQty > 0 ? '+' : ''}${fmt(r.diffQty)}</td><td>${r.price ? fmt(r.price) : '-'}</td><td>${r.amountInv ? fmt(r.amountInv) : '-'}</td><td${diffRpStyle}>${r.diffAmount ? (r.diffAmount > 0 ? '+' : '') + fmt(r.diffAmount) : '0'}</td>` : '<td></td><td></td><td></td><td></td><td></td><td></td>'}</tr>`);
     });
   });
-
   if (shownRows.length < CLOSING_FILTERED.length) out.push(moreRow(16, shownRows.length, CLOSING_FILTERED.length, 'moreClosing'));
-
-  out.push(
-    `<tr class="tot rekapTot">` +
-    `<td class="t sticky1" colspan="2">Total</td>` +
-    `<td colspan="8"></td>` +
-    `<td>${fmt(totRekap)}</td>` +
-    `<td>${fmt(totInv)}</td>` +
-    `<td>${totDiffQty > 0 ? '+' : ''}${fmt(totDiffQty)}</td>` +
-    `<td></td>` +
-    `<td>${fmt(totAmtInv)}</td>` +
-    `<td>${totDiffAmt > 0 ? '+' : ''}${fmt(totDiffAmt)}</td>` +
-    `</tr></tbody>`
-  );
-
+  out.push(`<tr class="tot rekapTot"><td class="t sticky1" colspan="2">Total</td><td colspan="8"></td><td>${fmt(totRekap)}</td><td>${fmt(totInv)}</td><td>${totDiffQty > 0 ? '+' : ''}${fmt(totDiffQty)}</td><td></td><td>${fmt(totAmtInv)}</td><td>${totDiffAmt > 0 ? '+' : ''}${fmt(totDiffAmt)}</td></tr></tbody>`);
   $('#cTable').innerHTML = out.join('');
 }
 
 $('#cExcel').onclick = () => {
-  if (!needXlsx()) return;
-  if (!CLOSING_FILTERED.length) return toast('Tidak ada data untuk di-export.');
+  if (!needXlsx() || !CLOSING_FILTERED.length) return;
   const ym = (CLOSING_BASE && CLOSING_BASE.ym) || 'closing';
-
-  const wsData = [
-    ['No', 'Status Closing', 'No Invoice', 'Tgl Delivery', 'Tgl GR Invoice', 'Dock', 'Cycle', 'Manifest', 'PO / Order No', 'Part No', 'Part Name', 'No DO Intacs', 'Qty Rekapan', 'Qty Invoice', 'Selisih Qty (Inv - Rek)', 'Harga Satuan (IDR)', 'Total Amount Invoice (IDR)', 'Selisih Rupiah (IDR)']
-  ];
-
+  const wsData = [['No', 'Status Closing', 'No Invoice', 'Tgl Delivery', 'Tgl GR Invoice', 'Dock', 'Cycle', 'Manifest', 'PO / Order No', 'Part No', 'Part Name', 'No DO Intacs', 'Qty Rekapan', 'Qty Invoice', 'Selisih Qty', 'Harga Satuan', 'Total Amount Invoice', 'Selisih Rupiah']];
   CLOSING_FILTERED.forEach((r, idx) => {
     const dolist = (r.dos && r.dos.length) ? r.dos : [''];
     dolist.forEach((dn, k) => {
       const first = k === 0;
-      wsData.push([
-        idx + 1,
-        r.status,
-        r.invoiceNo,
-        r.dlvDate || '',
-        r.grDate || '',
-        r.dock,
-        r.cycle,
-        r.manifest,
-        r.orderNo,
-        r.partNo,
-        r.partName,
-        dn,
-        first ? r.qtyRekap : '',
-        first ? r.qtyInv : '',
-        first ? r.diffQty : '',
-        first ? r.price : '',
-        first ? r.amountInv : '',
-        first ? r.diffAmount : ''
-      ]);
+      wsData.push([idx + 1, r.status, r.invoiceNo, r.dlvDate || '', r.grDate || '', r.dock, r.cycle, r.manifest, r.orderNo, r.partNo, r.partName, dn, first ? r.qtyRekap : '', first ? r.qtyInv : '', first ? r.diffQty : '', first ? r.price : '', first ? r.amountInv : '', first ? r.diffAmount : '']);
     });
   });
-
-  const ws = XLSX.utils.aoa_to_sheet(wsData);
-  ws['!cols'] = [
-    {wch:5},{wch:16},{wch:13},{wch:12},{wch:12},{wch:7},{wch:8},
-    {wch:13},{wch:13},{wch:16},{wch:34},{wch:18},{wch:13},{wch:13},
-    {wch:18},{wch:16},{wch:22},{wch:18}
-  ];
-
   const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, 'Closing Akunting');
-  XLSX.writeFile(wb, `Closing_Akunting_TMMIN_${ym}.xlsx`);
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(wsData), 'Closing Akunting');
+  XLSX.writeFile(wb, `Closing_Akunting_TMMIN_${window.ACTIVE_PLANT}_${ym}.xlsx`);
 };
 
 /* ============ BALANCE AMOUNT ACCOUNTING ============ */
-let BAL_BASE = null, BAL_FILE = null, BAL_FILE_NAME = '', BAL_ROWS = [], BAL_VIEW = [];
-let BAL_LIMIT = 200;
-let BAL_DIFF_OPEN = false;
-const BAL_PAGE = 200;
-const BAL_OPEN = new Set();
+let BAL_BASE = null, BAL_FILE = null, BAL_FILE_NAME = '', BAL_ROWS = [], BAL_VIEW = [], BAL_LIMIT = 200, BAL_DIFF_OPEN = false;
+const BAL_PAGE = 200, BAL_OPEN = new Set();
 const fmtN = n => Math.round(n || 0).toLocaleString('id-ID');
 const signN = n => (n > 0 ? '+' : '') + fmtN(n);
-const BAL_CLS = { 'OK':'ok', 'SELISIH QTY':'cek', 'KOREKSI HARGA':'unbilled', 'DO TIDAK ADA DI FILE':'extrainv',
-                  'DO TIDAK ADA DI DB':'extrainv', 'TIDAK ADA DI FILE':'extrainv', 'BELUM UPLOAD':'dash' };
+const BAL_CLS = { 'OK':'ok', 'SELISIH QTY':'cek', 'KOREKSI HARGA':'unbilled', 'DO TIDAK ADA DI FILE':'extrainv', 'DO TIDAK ADA DI DB':'extrainv', 'TIDAK ADA DI FILE':'extrainv', 'BELUM UPLOAD':'dash' };
 const BAL_PRIO = { 'SELISIH QTY':1, 'DO TIDAK ADA DI FILE':2, 'DO TIDAK ADA DI DB':3, 'KOREKSI HARGA':4, 'BELUM UPLOAD':5, 'OK':6 };
 
 async function initBalanceTab(){
@@ -1777,32 +1431,22 @@ async function initBalanceTab(){
   if (b.innerHTML !== r.innerHTML) b.innerHTML = r.innerHTML;
   b.value = (cur && [...b.options].some(o => o.value === cur)) ? cur : r.value;
   if (!b.value){ $('#bTable').innerHTML = '<tr><td class="t">Belum ada data.</td></tr>'; return; }
-  if (!BAL_BASE || BAL_BASE.ym !== b.value) await loadBalanceBase(); else buildBalance();
+  if (!BAL_BASE || BAL_BASE.ym !== b.value || BAL_BASE.plant !== window.ACTIVE_PLANT) await loadBalanceBase();
+  else buildBalance();
 }
 
 async function loadBalanceBase(){
   const ym = $('#bMonth').value; if (!ym) return;
   $('#bTable').innerHTML = '<tr><td class="t">Memuat daftar DO &amp; Manifest…</td></tr>';
   try {
-    const [base, saved] = await Promise.all([
-      cachedApi('getBalanceBaseData', ym),
-      cachedApi('getBalanceFileSaved', ym)
-    ]);
+    const [base, saved] = await Promise.all([ cachedApi('getBalanceBaseData', ym), cachedApi('getBalanceFileSaved', ym) ]);
     if ($('#bMonth').value !== ym) return;
     BAL_BASE = base;
-    if (saved && saved.rows && saved.rows.length){
-      BAL_FILE = saved.rows;
-      BAL_FILE_NAME = saved.fileName || 'Database';
-    } else {
-      BAL_FILE = null;
-      BAL_FILE_NAME = '';
-    }
-    BAL_OPEN.clear();
-    BAL_DIFF_OPEN = false;
-    BAL_LIMIT = BAL_PAGE;
+    BAL_FILE = (saved && saved.rows && saved.rows.length) ? saved.rows : null;
+    BAL_FILE_NAME = BAL_FILE ? (saved.fileName || 'Database') : '';
+    BAL_OPEN.clear(); BAL_DIFF_OPEN = false; BAL_LIMIT = BAL_PAGE;
     buildBalance();
-  }
-  catch(e){ toast('Gagal memuat data balance: ' + e.message); }
+  } catch(e){ toast('Gagal memuat data balance: ' + e.message); }
 }
 
 const renderBalanceReset = () => { BAL_LIMIT = BAL_PAGE; renderBalance(); };
@@ -1824,43 +1468,32 @@ $('#bFile').onchange = async e => {
       if (s.includes('delno') && s.includes('arup')){ hi = i; break; }
     }
     if (hi < 0) return toast('Format tidak dikenali. Pastikan file Intacs punya kolom Del No dan ARUp.');
-    const hd = aoa[hi].map(norm);
-    const c = n => hd.indexOf(n);
-    const C = { item:c('item'), qty:c('quantity'), price:c('price'), vat:c('vat'), amount:c('amount'), vatAmt:c('vatamount'),
-                total:c('totalamount'), no:c('delno'), dt:c('deldate'), ref:c('orderref'), arup:c('arup'), varup:c('varup'),
-                arAmt:c('aramount'), arVat:c('arvatamount'), arTot:c('artotal') };
+    const hd = aoa[hi].map(norm), c = n => hd.indexOf(n);
+    const C = { item:c('item'), qty:c('quantity'), price:c('price'), vat:c('vat'), amount:c('amount'), vatAmt:c('vatamount'), total:c('totalamount'), no:c('delno'), dt:c('deldate'), ref:c('orderref'), arup:c('arup'), varup:c('varup'), arAmt:c('aramount'), arVat:c('arvatamount'), arTot:c('artotal') };
     const g = (r, k) => C[k] >= 0 ? r[C[k]] : null;
-
     const parsed = [];
     for (let i = hi + 1; i < aoa.length; i++){
       const r = aoa[i]; if (!r) continue;
-      const m = txt(g(r, 'item')).match(/^(\d+)\s+(.*)$/);
-      const dono = txt(g(r, 'no'));
+      const m = txt(g(r, 'item')).match(/^(\d+)\s+(.*)$/), dono = txt(g(r, 'no'));
       if (!m || !dono) continue;
       const qty = num(g(r, 'qty')), price = num(g(r, 'price')), arup = num(g(r, 'arup'));
       const amount = C.amount >= 0 ? num(g(r, 'amount')) : qty * price;
       const arAmount = C.arAmt >= 0 ? num(g(r, 'arAmt')) : (arup > 0 ? qty * arup : amount);
       const vatPct = num(g(r, 'vat')) || 0;
       parsed.push({
-        dono, date: parseInvDateToYmd(g(r, 'dt')), ref: txt(g(r, 'ref')),
-        id: m[1], name: m[2].replace(/\s+/g, ' ').trim(),
-        qty, price, arup, varup: num(g(r, 'varup')),
-        amount, arAmount,
+        dono, date: parseInvDateToYmd(g(r, 'dt')), ref: txt(g(r, 'ref')), id: m[1], name: m[2].replace(/\s+/g, ' ').trim(),
+        qty, price, arup, varup: num(g(r, 'varup')), amount, arAmount,
         arTotal: C.arTot >= 0 ? num(g(r, 'arTot')) : arAmount * (1 + vatPct / 100),
         total: C.total >= 0 ? num(g(r, 'total')) : amount * (1 + vatPct / 100)
       });
     }
     if (!parsed.length) return toast('Tidak ada baris data ditemukan di file.');
-
     const cnt = {};
     parsed.forEach(p => { if (p.date) cnt[p.date.slice(0, 7)] = (cnt[p.date.slice(0, 7)] || 0) + 1; });
     const top = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0];
     const sel = $('#bMonth');
-    if (top && [...sel.options].some(o => o.value === top)){
-      sel.value = top;
-    }
-
-    toast('Menyimpan data Balance Intacs ke database…');
+    if (top && [...sel.options].some(o => o.value === top)) sel.value = top;
+    toast(`Menyimpan data Balance Intacs (${plantLabel(window.ACTIVE_PLANT)})…`);
     await api('saveBalanceFile', sel.value, f.name, parsed);
     dropCache(['getBalanceFileSaved']);
     await loadBalanceBase();
@@ -1871,18 +1504,12 @@ $('#bFile').onchange = async e => {
 
 function buildBalance(){
   const B = BAL_BASE; if (!B) return;
-  const hasFile = !!BAL_FILE;
-  const dos = new Map();
+  const hasFile = !!BAL_FILE, dos = new Map();
   const getDo = no => { let d = dos.get(no); if (!d){ d = { dono:no, date:'', ref:'', items:new Map(), inDb:false, inFile:false }; dos.set(no, d); } return d; };
-  const getIt = (d, id) => { let it = d.items.get(id);
-    if (!it){ it = { id, name:B.nameById[id] || '', qtyMf:0, qtyIntacs:0, qtyFile:0, price:0, arup:0, varup:0,
-                     amount:0, arAmount:0, arTotal:0, inFile:false, mf:[] }; d.items.set(id, it); }
-    return it; };
+  const getIt = (d, id) => { let it = d.items.get(id); if (!it){ it = { id, name:B.nameById[id] || '', qtyMf:0, qtyIntacs:0, qtyFile:0, price:0, arup:0, varup:0, amount:0, arAmount:0, arTotal:0, inFile:false, mf:[] }; d.items.set(id, it); } return it; };
 
-  B.dos.forEach(o => { const d = getDo(o.dono); d.inDb = true; d.date = o.date;
-    Object.keys(o.items).forEach(id => { getIt(d, id).qtyIntacs += o.items[id]; }); });
-  Object.keys(B.mf).forEach(no => { const d = getDo(no); d.inDb = true; if (!d.date) d.date = B.mf[no][0].ymd;
-    B.mf[no].forEach(m => { const it = getIt(d, m.idInv || m.partNo); it.qtyMf += m.qty; it.mf.push(m); if (!it.name) it.name = m.partName; }); });
+  B.dos.forEach(o => { const d = getDo(o.dono); d.inDb = true; d.date = o.date; Object.keys(o.items).forEach(id => { getIt(d, id).qtyIntacs += o.items[id]; }); });
+  Object.keys(B.mf).forEach(no => { const d = getDo(no); d.inDb = true; if (!d.date) d.date = B.mf[no][0].ymd; B.mf[no].forEach(m => { const it = getIt(d, m.idInv || m.partNo); it.qtyMf += m.qty; it.mf.push(m); if (!it.name) it.name = m.partName; }); });
 
   let ignored = 0;
   if (hasFile) BAL_FILE.forEach(r => {
@@ -1897,8 +1524,7 @@ function buildBalance(){
   const rows = [];
   dos.forEach(d => {
     const items = [...d.items.values()].sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric:true }));
-    const mans = new Set();
-    const T = { qtyMf:0, qtyIntacs:0, qtyFile:0, amtMf:0, amount:0, arAmount:0, arTotal:0 };
+    const mans = new Set(), T = { qtyMf:0, qtyIntacs:0, qtyFile:0, amtMf:0, amount:0, arAmount:0, arTotal:0 };
     items.forEach(it => {
       it.effPrice = it.arup > 0 ? it.arup : it.price;
       it.amtMf = hasFile && it.inFile ? it.qtyMf * it.effPrice : 0;
@@ -1924,25 +1550,22 @@ function buildBalance(){
     else if (items.some(i => i.status === 'SELISIH QTY' || i.status === 'TIDAK ADA DI FILE')) st = 'SELISIH QTY';
     else if (items.some(i => i.status === 'KOREKSI HARGA')) st = 'KOREKSI HARGA';
     else st = 'OK';
-    const hay = [d.dono, d.ref, ...items.map(i => `${i.id} ${i.name}`), ...[...mans]].join(' ').toLowerCase()
-              + ' ' + items.map(i => i.mf.map(m => `${m.manifest} ${m.partNo} ${m.orderNo}`).join(' ')).join(' ').toLowerCase();
-    rows.push(Object.assign({ items, nMan: mans.size, status: st, hay, diff: T.arAmount - T.amount,
-                              nKoreksi: items.filter(i => i.arup > 0).length }, d, T));
+    const hay = [d.dono, d.ref, ...items.map(i => `${i.id} ${i.name}`), ...[...mans]].join(' ').toLowerCase() + ' ' + items.map(i => i.mf.map(m => `${m.manifest} ${m.partNo} ${m.orderNo}`).join(' ')).join(' ').toLowerCase();
+    rows.push(Object.assign({ items, nMan: mans.size, status: st, hay, diff: T.arAmount - T.amount, nKoreksi: items.filter(i => i.arup > 0).length }, d, T));
   });
-  rows.sort((a, b) => (BAL_PRIO[a.status] - BAL_PRIO[b.status]) || (a.date < b.date ? -1 : a.date > b.date ? 1 : a.dono.localeCompare(b.dono)));
+  rows.sort((a, b) => (BAL_PRIO[a.status] - BAL_PRIO[b.status]) || a.date.localeCompare(b.date) || a.dono.localeCompare(b.dono));
   BAL_ROWS = rows;
 
   $('#bExcel').disabled = !rows.length;
   $('#bFileBadge').innerHTML = hasFile
-    ? `File aktif: <b>${esc(BAL_FILE_NAME)}</b> · dicocokkan dengan DO &amp; Manifest <b>${monthLabel(B.ym)}</b>` + (ignored ? ` · ${fmt(ignored)} baris file di luar bulan ini diabaikan` : '')
-    : `Belum ada file Intacs diupload. Tabel di bawah menampilkan daftar DO &amp; Manifest (Qty) dari database <b>${monthLabel(B.ym)}</b>; kolom Amount terisi setelah file diupload.`;
+    ? `File aktif (${plantLabel(window.ACTIVE_PLANT)}): <b>${esc(BAL_FILE_NAME)}</b> · Bulan <b>${monthLabel(B.ym)}</b>` + (ignored ? ` · ${fmt(ignored)} baris di luar bulan ini diabaikan` : '')
+    : `Belum ada file Intacs diupload untuk ${plantLabel(window.ACTIVE_PLANT)} · <b>${monthLabel(B.ym)}</b>.`;
   renderBalance();
 }
 
 function renderBalance(){
   if (!BAL_BASE) return;
-  const hasFile = !!BAL_FILE;
-  const fSt = $('#bStatus').value, q = $('#bSearch').value.trim().toLowerCase();
+  const hasFile = !!BAL_FILE, fSt = $('#bStatus').value, q = $('#bSearch').value.trim().toLowerCase();
   BAL_VIEW = BAL_ROWS.filter(d => {
     if (fSt === 'CEK' && (d.status === 'OK' || d.status === 'BELUM UPLOAD')) return false;
     if (fSt && fSt !== 'CEK' && d.status !== fSt) return false;
@@ -1950,8 +1573,7 @@ function renderBalance(){
   });
 
   const S = { qtyMf:0, qtyIntacs:0, qtyFile:0, amtMf:0, amount:0, arAmount:0, arTotal:0, kor:0 };
-  BAL_VIEW.forEach(d => { S.qtyMf += d.qtyMf; S.qtyIntacs += d.qtyIntacs; S.qtyFile += d.qtyFile; S.amtMf += d.amtMf;
-    S.amount += d.amount; S.arAmount += d.arAmount; S.arTotal += d.arTotal; S.kor += d.nKoreksi; });
+  BAL_VIEW.forEach(d => { S.qtyMf += d.qtyMf; S.qtyIntacs += d.qtyIntacs; S.qtyFile += d.qtyFile; S.amtMf += d.amtMf; S.amount += d.amount; S.arAmount += d.arAmount; S.arTotal += d.arTotal; S.kor += d.nKoreksi; });
   const nBad = BAL_VIEW.filter(d => d.status !== 'OK' && d.status !== 'BELUM UPLOAD').length;
 
   $('#bKpi').innerHTML =
@@ -1967,213 +1589,106 @@ function renderBalance(){
       `<div class="kpi ${S.kor ? 'warn' : 'good'}"><div class="l">Item harga dikoreksi (ARUp ≠ 0)</div><div class="v">${fmt(S.kor)}</div></div>` +
       `<div class="kpi ${nBad ? 'bad' : 'good'}"><div class="l">DO perlu dicek</div><div class="v">${fmt(nBad)}</div></div>` : '');
 
-  document.querySelectorAll('#bKpi [data-bdiff]').forEach(k => k.onclick = () => {
-    BAL_DIFF_OPEN = !BAL_DIFF_OPEN; renderBalDiff();
-  });
+  document.querySelectorAll('#bKpi [data-bdiff]').forEach(k => k.onclick = () => { BAL_DIFF_OPEN = !BAL_DIFF_OPEN; renderBalDiff(); });
   renderBalDiff();
 
   if (!BAL_VIEW.length){ $('#bTable').innerHTML = '<tr><td class="t">Tidak ada DO yang cocok dengan filter.</td></tr>'; return; }
 
-  const dash = '<span class="muted">-</span>';
-  const A = v => hasFile ? fmtN(v) : dash;
-  const out = ['<thead><tr><th style="width:34px"></th><th class="c">Status</th><th class="t">No DO</th><th class="c">Tgl DO</th><th class="t">Order Ref</th>' +
-    '<th>Manifest</th><th>Qty Manifest</th><th>Qty Intacs</th><th>Qty File</th>' +
-    '<th>Amount Manifest</th><th>Amount Intacs</th><th>Amount AR (Koreksi)</th><th>Selisih AR − Intacs</th><th>Total AR (+PPN)</th></tr></thead><tbody>'];
+  const dash = '<span class="muted">-</span>', A = v => hasFile ? fmtN(v) : dash;
+  const out = ['<thead><tr><th style="width:34px"></th><th class="c">Status</th><th class="t">No DO</th><th class="c">Tgl DO</th><th class="t">Order Ref</th><th>Manifest</th><th>Qty Manifest</th><th>Qty Intacs</th><th>Qty File</th><th>Amount Manifest</th><th>Amount Intacs</th><th>Amount AR (Koreksi)</th><th>Selisih AR − Intacs</th><th>Total AR (+PPN)</th></tr></thead><tbody>'];
   const shown = BAL_VIEW.slice(0, BAL_LIMIT);
   shown.forEach(d => {
-    const key = 'do|' + d.dono, open = BAL_OPEN.has(key);
-    const qtyBad = hasFile && d.inFile && (d.qtyFile !== d.qtyIntacs);
-    out.push(`<tr class="balDo${open ? ' open' : ''}"><td class="c"><button class="plus" data-tog="${esc(key)}" title="Detail item &amp; manifest">${open ? '−' : '+'}</button></td>` +
-      `<td class="${BAL_CLS[d.status] || 'dash'}">${esc(d.status)}</td><td class="t"><b>${esc(d.dono)}</b></td><td class="c">${esc(d.date)}</td><td class="t">${esc(d.ref || '')}</td>` +
-      `<td>${fmt(d.nMan)}</td><td>${fmt(d.qtyMf)}</td><td>${fmt(d.qtyIntacs)}</td>` +
-      `<td${qtyBad ? ' style="color:var(--cek);font-weight:700"' : ''}>${hasFile ? fmt(d.qtyFile) : dash}</td>` +
-      `<td>${A(d.amtMf)}</td><td>${A(d.amount)}</td><td>${A(d.arAmount)}</td>` +
-      `<td${hasFile && d.diff ? ' style="color:var(--cek);font-weight:700"' : ''}>${hasFile ? (d.diff ? signN(d.diff) : '0') : dash}</td><td>${A(d.arTotal)}</td></tr>`);
+    const key = 'do|' + d.dono, open = BAL_OPEN.has(key), qtyBad = hasFile && d.inFile && (d.qtyFile !== d.qtyIntacs);
+    out.push(`<tr class="balDo${open ? ' open' : ''}"><td class="c"><button class="plus" data-tog="${esc(key)}">${open ? '−' : '+'}</button></td><td class="${BAL_CLS[d.status] || 'dash'}">${esc(d.status)}</td><td class="t"><b>${esc(d.dono)}</b></td><td class="c">${esc(d.date)}</td><td class="t">${esc(d.ref || '')}</td><td>${fmt(d.nMan)}</td><td>${fmt(d.qtyMf)}</td><td>${fmt(d.qtyIntacs)}</td><td${qtyBad ? ' style="color:var(--cek);font-weight:700"' : ''}>${hasFile ? fmt(d.qtyFile) : dash}</td><td>${A(d.amtMf)}</td><td>${A(d.amount)}</td><td>${A(d.arAmount)}</td><td${hasFile && d.diff ? ' style="color:var(--cek);font-weight:700"' : ''}>${hasFile ? (d.diff ? signN(d.diff) : '0') : dash}</td><td>${A(d.arTotal)}</td></tr>`);
     if (open) out.push(`<tr class="balSub"><td></td><td class="nest" colspan="13">${balItemsHtml(d, hasFile)}</td></tr>`);
   });
-  if (shown.length < BAL_VIEW.length){
-    out.push(`<tr class="moreRow"><td colspan="14"><button class="btn alt" onclick="moreBalance()">Tampilkan ${fmt(Math.min(BAL_PAGE, BAL_VIEW.length - shown.length))} DO lagi</button> ` +
-             `<span class="small muted">Menampilkan ${fmt(shown.length)} dari ${fmt(BAL_VIEW.length)} DO (total &amp; export tetap memakai semua data)</span></td></tr>`);
-  }
-  out.push(`<tr class="tot rekapTot"><td colspan="6" class="t">Total</td><td>${fmt(S.qtyMf)}</td><td>${fmt(S.qtyIntacs)}</td><td>${hasFile ? fmt(S.qtyFile) : ''}</td>` +
-    (hasFile ? `<td>${fmtN(S.amtMf)}</td><td>${fmtN(S.amount)}</td><td>${fmtN(S.arAmount)}</td><td>${signN(S.arAmount - S.amount)}</td><td>${fmtN(S.arTotal)}</td>` : '<td colspan="5"></td>') + '</tr></tbody>');
+  if (shown.length < BAL_VIEW.length) out.push(`<tr class="moreRow"><td colspan="14"><button class="btn alt" onclick="moreBalance()">Tampilkan ${fmt(Math.min(BAL_PAGE, BAL_VIEW.length - shown.length))} DO lagi</button></td></tr>`);
+  out.push(`<tr class="tot rekapTot"><td colspan="6" class="t">Total</td><td>${fmt(S.qtyMf)}</td><td>${fmt(S.qtyIntacs)}</td><td>${hasFile ? fmt(S.qtyFile) : ''}</td>${hasFile ? `<td>${fmtN(S.amtMf)}</td><td>${fmtN(S.amount)}</td><td>${fmtN(S.arAmount)}</td><td>${signN(S.arAmount - S.amount)}</td><td>${fmtN(S.arTotal)}</td>` : '<td colspan="5"></td>'}</tr></tbody>`);
   $('#bTable').innerHTML = out.join('');
 }
 
 function renderBalDiff(){
   const el = $('#bDiff');
   if (!BAL_DIFF_OPEN || !BAL_FILE){ el.innerHTML = ''; return; }
-
   const list = [];
-  BAL_VIEW.forEach(d => d.items.forEach(it => {
-    if (it.inFile && Math.round(it.diff) !== 0) list.push({ d, it });
-  }));
+  BAL_VIEW.forEach(d => d.items.forEach(it => { if (it.inFile && Math.round(it.diff) !== 0) list.push({ d, it }); }));
   list.sort((a, b) => Math.abs(b.it.diff) - Math.abs(a.it.diff));
-
-  if (!list.length){
-    el.innerHTML = '<div class="card" style="background:var(--okbg);color:var(--ok)">Tidak ada selisih AR − Intacs pada data yang ditampilkan.</div>';
-    return;
-  }
-
+  if (!list.length){ el.innerHTML = '<div class="card" style="background:var(--okbg);color:var(--ok)">Tidak ada selisih AR − Intacs pada data yang ditampilkan.</div>'; return; }
   let tAmt = 0, tAr = 0, tDiff = 0;
-  let h = `<div class="card" style="border-color:#fed7aa">
-    <div class="dock-h"><h3>Detail selisih AR − Intacs (${fmt(list.length)} item)</h3>
-    <span class="small muted">Diurutkan dari selisih terbesar · klik baris untuk membuka DO &amp; item di tabel</span>
-    <button class="btn alt" style="margin-left:auto" onclick="BAL_DIFF_OPEN=false;renderBalDiff()">Tutup</button></div>
-    <div class="scroll" style="max-height:40vh"><table><thead><tr>
-    <th class="t">No DO</th><th>Tgl DO</th><th>ID Inv.</th><th class="t">Part Name</th>
-    <th>Qty File</th><th>Harga Intacs</th><th>ARUp</th>
-    <th>Amount Intacs</th><th>Amount AR</th><th>Selisih</th></tr></thead><tbody>`;
-
+  let h = `<div class="card" style="border-color:#fed7aa"><div class="dock-h"><h3>Detail selisih AR − Intacs (${fmt(list.length)} item)</h3><button class="btn alt" style="margin-left:auto" onclick="BAL_DIFF_OPEN=false;renderBalDiff()">Tutup</button></div><div class="scroll" style="max-height:40vh"><table><thead><tr><th class="t">No DO</th><th>Tgl DO</th><th>ID Inv.</th><th class="t">Part Name</th><th>Qty File</th><th>Harga Intacs</th><th>ARUp</th><th>Amount Intacs</th><th>Amount AR</th><th>Selisih</th></tr></thead><tbody>`;
   list.forEach(({ d, it }) => {
     tAmt += it.amount; tAr += it.arAmount; tDiff += it.diff;
-    h += `<tr class="go" data-dono="${esc(d.dono)}" data-id="${esc(it.id)}">
-      <td class="t"><b>${esc(d.dono)}</b></td><td class="c">${esc(d.date)}</td>
-      <td class="c">${esc(it.id)}</td><td class="t">${esc(it.name)}</td>
-      <td>${fmt(it.qtyFile)}</td><td>${fmtN(it.price)}</td>
-      <td${it.arup > 0 ? ' class="arup"' : ''}>${fmtN(it.arup)}</td>
-      <td>${fmtN(it.amount)}</td><td>${fmtN(it.arAmount)}</td>
-      <td style="color:var(--cek);font-weight:700">${signN(it.diff)}</td></tr>`;
+    h += `<tr class="go" data-dono="${esc(d.dono)}" data-id="${esc(it.id)}"><td class="t"><b>${esc(d.dono)}</b></td><td class="c">${esc(d.date)}</td><td class="c">${esc(it.id)}</td><td class="t">${esc(it.name)}</td><td>${fmt(it.qtyFile)}</td><td>${fmtN(it.price)}</td><td${it.arup > 0 ? ' class="arup"' : ''}>${fmtN(it.arup)}</td><td>${fmtN(it.amount)}</td><td>${fmtN(it.arAmount)}</td><td style="color:var(--cek);font-weight:700">${signN(it.diff)}</td></tr>`;
   });
-
-  h += `<tr class="tot rekapTot"><td class="t" colspan="7">Total</td>
-        <td>${fmtN(tAmt)}</td><td>${fmtN(tAr)}</td><td>${signN(tDiff)}</td></tr>
-        </tbody></table></div></div>`;
+  h += `<tr class="tot rekapTot"><td class="t" colspan="7">Total</td><td>${fmtN(tAmt)}</td><td>${fmtN(tAr)}</td><td>${signN(tDiff)}</td></tr></tbody></table></div></div>`;
   el.innerHTML = h;
-
   el.querySelectorAll('tr.go').forEach(tr => tr.onclick = () => {
-    const dono = tr.dataset.dono, id = tr.dataset.id;
-    BAL_DIFF_OPEN = false;
-    $('#bStatus').value = '';
-    $('#bSearch').value = dono;
-    BAL_OPEN.add('do|' + dono);
-    BAL_OPEN.add(`it|${dono}|${id}`);
-    BAL_LIMIT = BAL_PAGE;
-    renderBalance();
-    $('#bTable').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    BAL_DIFF_OPEN = false; $('#bStatus').value = ''; $('#bSearch').value = tr.dataset.dono;
+    BAL_OPEN.add('do|' + tr.dataset.dono); BAL_OPEN.add(`it|${tr.dataset.dono}|${tr.dataset.id}`); BAL_LIMIT = BAL_PAGE; renderBalance();
   });
 }
 
 function balItemsHtml(d, hasFile){
-  const dash = '<span class="muted">-</span>';
-  const A = (it, v) => hasFile && it.inFile ? fmtN(v) : dash;
-  let h = '<table class="sub"><thead><tr><th style="width:34px"></th><th class="c">Status</th><th class="c">ID Inv.</th><th class="t">Part Name</th>' +
-    '<th>Qty Manifest</th><th>Qty Intacs</th><th>Qty File</th><th>Harga Intacs</th><th>ARUp (Koreksi)</th><th>VarUp</th>' +
-    '<th>Amount Manifest</th><th>Amount Intacs</th><th>Amount AR</th><th>Selisih</th><th class="t">Keterangan</th></tr></thead><tbody>';
+  const dash = '<span class="muted">-</span>', A = (it, v) => hasFile && it.inFile ? fmtN(v) : dash;
+  let h = '<table class="sub"><thead><tr><th style="width:34px"></th><th class="c">Status</th><th class="c">ID Inv.</th><th class="t">Part Name</th><th>Qty Manifest</th><th>Qty Intacs</th><th>Qty File</th><th>Harga Intacs</th><th>ARUp (Koreksi)</th><th>VarUp</th><th>Amount Manifest</th><th>Amount Intacs</th><th>Amount AR</th><th>Selisih</th><th class="t">Keterangan</th></tr></thead><tbody>';
   d.items.forEach(it => {
     const key = `it|${d.dono}|${it.id}`, open = BAL_OPEN.has(key);
-    const arCell = (hasFile && it.inFile)
-      ? `<td class="c"><input type="number" step="any" min="0" class="arupin${it.arup > 0 ? ' edited' : ''}" data-dono="${esc(d.dono)}" data-id="${esc(it.id)}" value="${it.arup || 0}" title="Ubah harga koreksi ARUp (0 = pakai harga Intacs)"></td>`
-      : `<td class="c">${dash}</td>`;
-    h += `<tr><td class="c"><button class="plus" data-tog="${esc(key)}" title="Daftar manifest">${open ? '−' : '+'}</button></td>` +
-      `<td class="${BAL_CLS[it.status] || 'dash'}">${esc(it.status)}</td><td class="c">${esc(it.id)}</td><td class="t">${esc(it.name)}</td>` +
-      `<td>${fmt(it.qtyMf)}</td><td>${fmt(it.qtyIntacs)}</td><td>${hasFile ? fmt(it.qtyFile) : dash}</td>` +
-      `<td>${A(it, it.price)}</td>${arCell}<td>${A(it, it.varup)}</td>` +
-      `<td>${A(it, it.amtMf)}</td><td>${A(it, it.amount)}</td><td>${A(it, it.arAmount)}</td>` +
-      `<td${hasFile && it.diff ? ' style="color:var(--cek);font-weight:700"' : ''}>${hasFile && it.inFile ? (it.diff ? signN(it.diff) : '0') : dash}</td>` +
-      `<td class="t small">${esc(it.why)}</td></tr>`;
+    const arCell = (hasFile && it.inFile) ? `<td class="c"><input type="number" step="any" min="0" class="arupin${it.arup > 0 ? ' edited' : ''}" data-dono="${esc(d.dono)}" data-id="${esc(it.id)}" value="${it.arup || 0}"></td>` : `<td class="c">${dash}</td>`;
+    h += `<tr><td class="c"><button class="plus" data-tog="${esc(key)}">${open ? '−' : '+'}</button></td><td class="${BAL_CLS[it.status] || 'dash'}">${esc(it.status)}</td><td class="c">${esc(it.id)}</td><td class="t">${esc(it.name)}</td><td>${fmt(it.qtyMf)}</td><td>${fmt(it.qtyIntacs)}</td><td>${hasFile ? fmt(it.qtyFile) : dash}</td><td>${A(it, it.price)}</td>${arCell}<td>${A(it, it.varup)}</td><td>${A(it, it.amtMf)}</td><td>${A(it, it.amount)}</td><td>${A(it, it.arAmount)}</td><td${hasFile && it.diff ? ' style="color:var(--cek);font-weight:700"' : ''}>${hasFile && it.inFile ? (it.diff ? signN(it.diff) : '0') : dash}</td><td class="t small">${esc(it.why)}</td></tr>`;
     if (open){
-      h += '<tr><td></td><td class="nest" colspan="14" style="background:#fff"><table class="sub"><thead><tr><th class="c">Manifest</th><th class="c">Order No</th>' +
-        '<th class="c">Tgl</th><th class="c">Dock</th><th class="c">Cycle</th><th class="t">Part No</th><th>Qty Manifest</th></tr></thead><tbody>';
-      h += it.mf.length
-        ? it.mf.map(m => `<tr><td class="c"><b>${esc(m.manifest)}</b></td><td class="c">${esc(m.orderNo)}</td><td class="c">${esc(m.ymd)}</td><td class="c">${esc(m.dock)}</td><td class="c">${esc(m.cycle)}</td><td class="t">${esc(m.partNo)}</td><td>${fmt(m.qty)}</td></tr>`).join('')
-        : '<tr><td class="t" colspan="7"><i>Tidak ada manifest terkait di Rekapan untuk DO &amp; item ini.</i></td></tr>';
+      h += '<tr><td></td><td class="nest" colspan="14" style="background:#fff"><table class="sub"><thead><tr><th class="c">Manifest</th><th class="c">Order No</th><th class="c">Tgl</th><th class="c">Dock</th><th class="c">Cycle</th><th class="t">Part No</th><th>Qty Manifest</th></tr></thead><tbody>';
+      h += it.mf.length ? it.mf.map(m => `<tr><td class="c"><b>${esc(m.manifest)}</b></td><td class="c">${esc(m.orderNo)}</td><td class="c">${esc(m.ymd)}</td><td class="c">${esc(m.dock)}</td><td class="c">${esc(m.cycle)}</td><td class="t">${esc(m.partNo)}</td><td>${fmt(m.qty)}</td></tr>`).join('') : '<tr><td class="t" colspan="7"><i>Tidak ada manifest terkait.</i></td></tr>';
       h += '</tbody></table></td></tr>';
     }
   });
   return h + '</tbody></table>';
 }
 
-$('#bTable').addEventListener('click', e => {
-  const b = e.target.closest && e.target.closest('[data-tog]'); if (!b) return;
-  const k = b.dataset.tog; BAL_OPEN.has(k) ? BAL_OPEN.delete(k) : BAL_OPEN.add(k);
-  renderBalance();
-});
-
+$('#bTable').addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tog]'); if (!b) return; const k = b.dataset.tog; BAL_OPEN.has(k) ? BAL_OPEN.delete(k) : BAL_OPEN.add(k); renderBalance(); });
 $('#bTable').addEventListener('change', async e => {
-  const inp = e.target;
-  if (!inp.classList || !inp.classList.contains('arupin')) return;
-
-  const dono = inp.dataset.dono;
-  const idInv = inp.dataset.id;
-  const newArup = Math.max(0, Number(inp.value) || 0);
-  const ym = $('#bMonth').value;
-
-  inp.classList.remove('saved', 'err');
-  inp.classList.add('saving');
-
+  const inp = e.target; if (!inp.classList || !inp.classList.contains('arupin')) return;
+  const dono = inp.dataset.dono, idInv = inp.dataset.id, newArup = Math.max(0, Number(inp.value) || 0), ym = $('#bMonth').value;
+  inp.classList.remove('saved', 'err'); inp.classList.add('saving');
   try {
     await api('updateBalanceArup', ym, dono, idInv, newArup);
-
-    if (Array.isArray(BAL_FILE)) {
-      BAL_FILE.forEach(r => {
-        if (r.dono === dono && r.id === idInv) {
-          const vatMult = (r.arAmount > 0 && r.arTotal > 0) ? (r.arTotal / r.arAmount) : 1.11;
-          r.arup = newArup;
-          r.arAmount = newArup > 0 ? (r.qty * newArup) : (r.qty * r.price || r.amount);
-          r.arTotal = Math.round(r.arAmount * vatMult);
-        }
-      });
-    }
-
-    buildBalance();
-    toast(`ARUp DO ${dono} (${idInv}) disimpan: ${fmtRp(newArup)}`, 2500, 'success');
-  } catch (err) {
-    inp.classList.remove('saving');
-    inp.classList.add('err');
-    toast('Gagal menyimpan ARUp: ' + err.message);
-  }
+    if (Array.isArray(BAL_FILE)) BAL_FILE.forEach(r => { if (r.dono === dono && r.id === idInv){ const vatMult = (r.arAmount > 0 && r.arTotal > 0) ? (r.arTotal / r.arAmount) : 1.11; r.arup = newArup; r.arAmount = newArup > 0 ? (r.qty * newArup) : (r.qty * r.price || r.amount); r.arTotal = Math.round(r.arAmount * vatMult); } });
+    buildBalance(); toast(`ARUp DO ${dono} (${idInv}) disimpan: ${fmtRp(newArup)}`, 2500, 'success');
+  } catch (err) { inp.classList.remove('saving'); inp.classList.add('err'); toast('Gagal menyimpan ARUp: ' + err.message); }
 });
-
 $('#bOpenAll').onclick = () => { BAL_VIEW.slice(0, BAL_LIMIT).forEach(d => BAL_OPEN.add('do|' + d.dono)); renderBalance(); };
 $('#bCloseAll').onclick = () => { BAL_OPEN.clear(); renderBalance(); };
-
 $('#bExcel').onclick = () => {
-  if (!needXlsx()) return;
-  if (!BAL_VIEW.length) return toast('Tidak ada data untuk di-export.');
+  if (!needXlsx() || !BAL_VIEW.length) return;
   const hasFile = !!BAL_FILE, ym = (BAL_BASE && BAL_BASE.ym) || 'balance';
-  const s1 = [['Status','No DO','Tgl DO','Order Ref','Jml Manifest','Qty Manifest','Qty Intacs','Qty File','Amount Manifest','Amount Intacs','Amount AR (Koreksi)','Selisih AR - Intacs','Total AR (+PPN)']];
-  const s2 = [['No DO','Tgl DO','Status Item','ID Inv','Part Name','Qty Manifest','Qty Intacs','Qty File','Harga Intacs','ARUp (Koreksi)','VarUp','Amount Manifest','Amount Intacs','Amount AR','Selisih','Keterangan']];
+  const s1 = [['Status','No DO','Tgl DO','Order Ref','Jml Manifest','Qty Manifest','Qty Intacs','Qty File','Amount Manifest','Amount Intacs','Amount AR','Selisih AR - Intacs','Total AR (+PPN)']];
+  const s2 = [['No DO','Tgl DO','Status Item','ID Inv','Part Name','Qty Manifest','Qty Intacs','Qty File','Harga Intacs','ARUp','VarUp','Amount Manifest','Amount Intacs','Amount AR','Selisih','Keterangan']];
   const s3 = [['No DO','ID Inv','Manifest','Order No','Tgl','Dock','Cycle','Part No','Qty Manifest']];
   BAL_VIEW.forEach(d => {
     s1.push([d.status, d.dono, d.date, d.ref, d.nMan, d.qtyMf, d.qtyIntacs, hasFile ? d.qtyFile : '', hasFile ? d.amtMf : '', hasFile ? d.amount : '', hasFile ? d.arAmount : '', hasFile ? d.diff : '', hasFile ? d.arTotal : '']);
-    d.items.forEach(it => {
-      s2.push([d.dono, d.date, it.status, it.id, it.name, it.qtyMf, it.qtyIntacs, hasFile ? it.qtyFile : '', it.price, it.arup, it.varup, it.amtMf, it.amount, it.arAmount, it.diff, it.why]);
-      it.mf.forEach(m => s3.push([d.dono, it.id, m.manifest, m.orderNo, m.ymd, m.dock, m.cycle, m.partNo, m.qty]));
-    });
+    d.items.forEach(it => { s2.push([d.dono, d.date, it.status, it.id, it.name, it.qtyMf, it.qtyIntacs, hasFile ? it.qtyFile : '', it.price, it.arup, it.varup, it.amtMf, it.amount, it.arAmount, it.diff, it.why]); it.mf.forEach(m => s3.push([d.dono, it.id, m.manifest, m.orderNo, m.ymd, m.dock, m.cycle, m.partNo, m.qty])); });
   });
   const wb = XLSX.utils.book_new();
   [['Balance per DO', s1], ['Detail Item', s2], ['Detail Manifest', s3]].forEach(([n, a]) => XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(a), n));
-  XLSX.writeFile(wb, `Balance_Amount_${ym}.xlsx`);
+  XLSX.writeFile(wb, `Balance_Amount_${window.ACTIVE_PLANT}_${ym}.xlsx`);
 };
 
 /* ============ UPLOAD ============ */
 let PARSED = null;
-const DATASET_LABELS = {
-  ORDER: 'Data Order',
-  INTACS: 'Intacs (TMMIN)',
-  MASTER: 'Master Part'
-};
+const DATASET_LABELS = { ORDER: 'Data Order', INTACS: 'Intacs (TMMIN)', MASTER: 'Master Part' };
 
 function resetUploadForm(){
-  PARSED = null;
-  $('#file').value = '';
-  $('#upTable').innerHTML = '';
-  $('#upInfo').classList.add('hide');
-  $('#upProg').style.width = '0%';
-  $('#upMsg').textContent = '';
+  PARSED = null; $('#file').value = ''; $('#upTable').innerHTML = '';
+  $('#upInfo').classList.add('hide'); $('#upProg').style.width = '0%'; $('#upMsg').textContent = '';
 }
 
 function normDateStr(val, withTime){
   if (val == null || val === '') return '';
   if (val instanceof Date && !isNaN(val.getTime())){
     const y = val.getFullYear(), m = pad(val.getMonth()+1), d = pad(val.getDate());
-    if (!withTime) return `${y}-${m}-${d}`;
-    return `${y}-${m}-${d} ${pad(val.getHours())}:${pad(val.getMinutes())}:${pad(val.getSeconds())}`;
+    return withTime ? `${y}-${m}-${d} ${pad(val.getHours())}:${pad(val.getMinutes())}:${pad(val.getSeconds())}` : `${y}-${m}-${d}`;
   }
   if (typeof val === 'number'){
-    const ms = Math.round((val - 25569) * 86400) * 1000;
-    const d = new Date(ms);
+    const d = new Date(Math.round((val - 25569) * 86400) * 1000);
     const date = `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`;
     return withTime ? `${date} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}` : date;
   }
@@ -2193,71 +1708,42 @@ function normDateStr(val, withTime){
 
 function parseMdyToYmd(v){
   if (v instanceof Date || typeof v === 'number') return normDateStr(v, false);
-  const s = txt(v);
-  const m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
-  if (m) return `${m[3]}-${pad(m[1])}-${pad(m[2])}`;
-  return normDateStr(v, false);
+  const s = txt(v), m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  return m ? `${m[3]}-${pad(m[1])}-${pad(m[2])}` : normDateStr(v, false);
 }
 
 function buildOrderUniq(r){
   if (!r) return '';
   if (r[13] && txt(r[13])) return txt(r[13]);
-  const manifest = txt(r[0]);
-  const dock     = txt(r[1]);
-  const uniqPart = txt(r[4]);
-  const plane    = txt(r[11]);
-  const cycle    = txt(r[12]);
-  return `${dock}${plane}${cycle}${manifest}${uniqPart}`;
+  return `${txt(r[1])}${txt(r[11])}${txt(r[12])}${txt(r[0])}${txt(r[4])}`;
 }
 
 function rowSignature(key, r){
-  if (key === 'ORDER'){
-    const u = buildOrderUniq(r);
-    if (u) return 'UNIQ:' + u;
-  }
+  if (key === 'ORDER'){ const u = buildOrderUniq(r); if (u) return 'UNIQ:' + u; }
   const dateMap = key === 'ORDER' ? { 10: true } : key === 'INTACS' ? { 1: false, 9: false } : {};
-  return JSON.stringify((r || []).map((v, idx) => {
-    if (Object.prototype.hasOwnProperty.call(dateMap, idx)){
-      return normDateStr(v, dateMap[idx]);
-    }
-    return v == null ? '' : String(v).trim();
-  }));
+  return JSON.stringify((r || []).map((v, idx) => Object.prototype.hasOwnProperty.call(dateMap, idx) ? normDateStr(v, dateMap[idx]) : (v == null ? '' : String(v).trim())));
 }
 
 function deduplicateRows(key, rows, existingSet){
-  const seen = existingSet || new Set();
-  const unique = [];
+  const seen = existingSet || new Set(), unique = [];
   let dupCount = 0;
   for (const r of rows){
     const sig = rowSignature(key, r);
-    if (seen.has(sig)){
-      dupCount++;
-    } else {
-      seen.add(sig);
-      unique.push(r);
-    }
+    if (seen.has(sig)) dupCount++; else { seen.add(sig); unique.push(r); }
   }
   return { unique, dupCount };
 }
 
-function serialToStr(v, withTime){
-  return normDateStr(v, withTime);
-}
+const serialToStr = (v, withTime) => normDateStr(v, withTime);
 const txt = v => v == null ? '' : String(v).trim();
-const num = v => {
-  if (typeof v === 'number') return isNaN(v) ? 0 : v;
-  const cleaned = String(v == null ? '' : v).replace(/,/g, '').trim();
-  const n = Number(cleaned);
-  return isNaN(n) ? 0 : n;
-};
+const num = v => { if (typeof v === 'number') return isNaN(v) ? 0 : v; const n = Number(String(v == null ? '' : v).replace(/,/g, '').trim()); return isNaN(n) ? 0 : n; };
 
 function mapOrderRows(od){
   if (!od || od.length < 2) return [];
   return od.slice(1)
     .filter(r => r && txt(r[10]) && r[24] != null && num(r[16]) > 0)
     .map(r => {
-      const row = [txt(r[0]), txt(r[6]), txt(r[7]), txt(r[10]), txt(r[14]), num(r[15]), num(r[16]), num(r[17]),
-                   txt(r[21]), txt(r[22]), serialToStr(r[24], true), txt(r[27]), num(r[30])];
+      const row = [txt(r[0]), txt(r[6]), txt(r[7]), txt(r[10]), txt(r[14]), num(r[15]), num(r[16]), num(r[17]), txt(r[21]), txt(r[22]), serialToStr(r[24], true), txt(r[27]), num(r[30])];
       row.push(buildOrderUniq(row));
       return row;
     })
@@ -2273,9 +1759,16 @@ function mapIntacsRows(it, isMdyText = false){
       const cust = txt(r[2]).toUpperCase();
       return cust.includes('TOYOTA') || cust.includes('TMMIN');
     })
-    .map(r => [txt(r[0]), toDt(r[1]), txt(r[3]), txt(r[4]), txt(r[5]), num(r[6]), num(r[7]), num(r[8]),
-               txt(r[11]), toDt(r[12]), txt(r[13]), txt(r[16])])
+    .map(r => [txt(r[0]), toDt(r[1]), txt(r[3]), txt(r[4]), txt(r[5]), num(r[6]), num(r[7]), num(r[8]), txt(r[11]), toDt(r[12]), txt(r[13]), txt(r[16])])
     .filter(r => r[9]);
+}
+
+function detectPlantFromOrders(rows){
+  if (!rows || !rows.length) return null;
+  const p2Docks = new Set(['8L', '8N', 'H8']);
+  const p2Uniqs = new Set(['2192', '5143', '2169']);
+  const isP2 = rows.some(r => p2Docks.has(txt(r[1]).toUpperCase()) || p2Uniqs.has(txt(r[4]).toUpperCase()));
+  return isP2 ? 'P2' : 'P1';
 }
 
 $('#file').onchange = async e => {
@@ -2286,11 +1779,8 @@ $('#file').onchange = async e => {
   try {
     const isTxt = f => /\.(txt|tsv)$/i.test(f.name);
     const isCsv = f => /\.csv$/i.test(f.name);
-    const txts = files.filter(isTxt);
-    const csvs = files.filter(isCsv);
-    const xl = files.filter(f => !isTxt(f) && !isCsv(f));
-
-    if ((csvs.length || xl.length) && !needXlsx()){ return; }
+    const txts = files.filter(isTxt), csvs = files.filter(isCsv), xl = files.filter(f => !isTxt(f) && !isCsv(f));
+    if ((csvs.length || xl.length) && !needXlsx()) return;
 
     if (txts.length){
       const seenOrder = new Set();
@@ -2312,34 +1802,17 @@ $('#file').onchange = async e => {
       const wbCsv = XLSX.read(await f.arrayBuffer(), { type: 'array', raw: true });
       const firstSheet = wbCsv.SheetNames[0];
       const rowsCsv = firstSheet ? XLSX.utils.sheet_to_json(wbCsv.Sheets[firstSheet], { header: 1, raw: true, defval: null }) : [];
-      if (/intacs?/i.test(f.name) && rowsCsv.length > 1 && !PARSED.INTACS){
-        PARSED.INTACS = mapIntacsRows(rowsCsv, true);
-      } else if (rowsCsv.length > 1 && !PARSED.ORDER){
-        PARSED.ORDER = mapOrderRows(rowsCsv);
-      }
+      if (/intacs?/i.test(f.name) && rowsCsv.length > 1 && !PARSED.INTACS) PARSED.INTACS = mapIntacsRows(rowsCsv, true);
+      else if (rowsCsv.length > 1 && !PARSED.ORDER) PARSED.ORDER = mapOrderRows(rowsCsv);
     }
 
     if (xl.length){
       const wb = XLSX.read(await xl[0].arrayBuffer(), { type: 'array' });
       const normName = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-      const findByHints = hints => {
-        const cleanHints = hints.map(normName);
-        return wb.SheetNames.find(s => {
-          const ns = normName(s);
-          return cleanHints.some(h => ns === h || ns.includes(h));
-        });
-      };
-      const rowsOf = hints => {
-        const s = findByHints(hints);
-        return s ? XLSX.utils.sheet_to_json(wb.Sheets[s], { header: 1, raw: true, defval: null }) : null;
-      };
-
-      const od = rowsOf(['dataorder', 'order']);
-      if (od && !PARSED.ORDER) PARSED.ORDER = mapOrderRows(od);
-
-      const it = rowsOf(['intacs', 'dataintacs', 'received', 'dointacs']);
-      if (it && !PARSED.INTACS) PARSED.INTACS = mapIntacsRows(it);
-
+      const findByHints = hints => { const cleanHints = hints.map(normName); return wb.SheetNames.find(s => { const ns = normName(s); return cleanHints.some(h => ns === h || ns.includes(h)); }); };
+      const rowsOf = hints => { const s = findByHints(hints); return s ? XLSX.utils.sheet_to_json(wb.Sheets[s], { header: 1, raw: true, defval: null }) : null; };
+      const od = rowsOf(['dataorder', 'order']); if (od && !PARSED.ORDER) PARSED.ORDER = mapOrderRows(od);
+      const it = rowsOf(['intacs', 'dataintacs', 'received', 'dointacs']); if (it && !PARSED.INTACS) PARSED.INTACS = mapIntacsRows(it);
       const rd = rowsOf(['resumedelivery', 'resume', 'masterpart', 'master']);
       if (rd){
         const m = [];
@@ -2353,6 +1826,19 @@ $('#file').onchange = async e => {
       }
     }
 
+    // Deteksi otomatis jika file order berasal dari Plant berbeda
+    const detected = detectPlantFromOrders(PARSED.ORDER);
+    if (detected && detected !== window.ACTIVE_PLANT){
+      const canSwitch = !ME || !ME.plantAccess || ME.plantAccess === 'ALL' || ME.plantAccess === detected;
+      if (canSwitch){
+        const sw = await askConfirm(
+          `File ini terdeteksi sebagai data ${plantLabel(detected)} (Dock / Uniq khusus ${plantLabel(detected)}), sedangkan tampilan saat ini di ${plantLabel(window.ACTIVE_PLANT)}. Pindahkan target ke ${plantLabel(detected)}?`,
+          { title: `Deteksi Otomatis ${plantLabel(detected)}`, okText: `Pindah ke ${plantLabel(detected)}`, cancelText: `Tetap di ${plantLabel(window.ACTIVE_PLANT)}` }
+        );
+        if (sw) setActivePlant(detected, false);
+      }
+    }
+
     renderParsed();
   } catch(err){ toast('Gagal membaca file: ' + err.message); }
 };
@@ -2363,10 +1849,8 @@ function parseTxtOrder(text, seen){
     if (!line.trim() || line.indexOf('\t') < 0) return;
     const c = line.split('\t');
     if (c.length < 31 || !txt(c[10]) || !txt(c[24]) || num(c[16]) <= 0) return;
-    const r = [txt(c[0]), txt(c[6]), txt(c[7]), txt(c[10]), txt(c[14]), num(c[15]), num(c[16]), num(c[17]),
-               txt(c[21]), txt(c[22]), serialToStr(c[24], true), txt(c[27]), num(c[30])];
-    const u = buildOrderUniq(r);
-    r.push(u);
+    const r = [txt(c[0]), txt(c[6]), txt(c[7]), txt(c[10]), txt(c[14]), num(c[15]), num(c[16]), num(c[17]), txt(c[21]), txt(c[22]), serialToStr(c[24], true), txt(c[27]), num(c[30])];
+    const u = buildOrderUniq(r); r.push(u);
     const k = u || (r[0] + '|' + r[3] + '|' + r[10]);
     if (seen.has(k)) return; seen.add(k); out.push(r);
   });
@@ -2374,9 +1858,7 @@ function parseTxtOrder(text, seen){
 }
 
 function parseTxtIntacs(text){
-  const rows = text.split(/\r?\n/)
-    .filter(line => line.trim() && line.indexOf('\t') >= 0)
-    .map(line => line.split('\t').map(v => v.replace(/^"|"$/g, '').trim()));
+  const rows = text.split(/\r?\n/).filter(line => line.trim() && line.indexOf('\t') >= 0).map(line => line.split('\t').map(v => v.replace(/^"|"$/g, '').trim()));
   return mapIntacsRows(rows, true);
 }
 
@@ -2388,27 +1870,17 @@ function renderParsed(){
     let range = '–';
     if (rows && rows.length && k === 'ORDER'){ const d = rows.map(r => r[10].slice(0,10)).sort(); range = d[0] + ' s/d ' + d[d.length-1]; }
     if (rows && rows.length && k === 'INTACS'){ const d = rows.map(r => r[9]).sort(); range = d[0] + ' s/d ' + d[d.length-1]; }
-    const canCheck = Array.isArray(rows) && rows.length > 0;
-    const autoCheck = canCheck && k !== 'MASTER';
-    h += `<tr><td class="c"><input type="checkbox" data-k="${k}" ${autoCheck ? 'checked' : ''} ${canCheck ? '' : 'disabled'}></td>` +
-         `<td class="t">${label}</td><td>${rows ? fmt(rows.length) : '<span class="muted">sheet tidak ditemukan</span>'}</td><td class="t">${range}</td></tr>`;
+    const canCheck = Array.isArray(rows) && rows.length > 0, autoCheck = canCheck && k !== 'MASTER';
+    h += `<tr><td class="c"><input type="checkbox" data-k="${k}" ${autoCheck ? 'checked' : ''} ${canCheck ? '' : 'disabled'}></td><td class="t">${label}</td><td>${rows ? fmt(rows.length) : '<span class="muted">sheet tidak ditemukan</span>'}</td><td class="t">${range}</td></tr>`;
   });
   $('#upTable').innerHTML = h + '</tbody>';
   $('#upInfo').classList.remove('hide');
 }
 
 function rejectedPopup(prepared){
-  const tags = prepared.map(p => ({
-    text: `${DATASET_LABELS[p.key]} ditolak: ${fmt(p.dupCount)} baris duplikat` +
-          (p.uniqDupCount ? ` (${p.uniqDupCount} UNIQ sudah ada)` : ''),
-    dup: true
-  }));
+  const tags = prepared.map(p => ({ text: `${DATASET_LABELS[p.key]} ditolak: ${fmt(p.dupCount)} baris duplikat` + (p.uniqDupCount ? ` (${p.uniqDupCount} UNIQ sudah ada)` : ''), dup: true }));
   resetUploadForm();
-  showCenterPopup({
-    title: 'Upload Ditolak!',
-    sub: 'Semua data sudah ada di database, jadi tidak ada yang dimasukkan.',
-    tags, mode: 'duplicate', duration: 3500
-  });
+  showCenterPopup({ title: 'Upload Ditolak!', sub: `Semua data sudah ada di database ${plantLabel(window.ACTIVE_PLANT)}, jadi tidak ada yang dimasukkan.`, tags, mode: 'duplicate', duration: 3500 });
 }
 
 $('#upGo').onclick = async () => {
@@ -2417,14 +1889,10 @@ $('#upGo').onclick = async () => {
   $('#upGo').disabled = true;
 
   try {
-    const prepared = [];
-    let totalToSend = 0;
-
+    const prepared = []; let totalToSend = 0;
     for (const k of keys){
-      let rawRows = PARSED[k] || [];
-      let existingDupRows = 0;
+      let rawRows = PARSED[k] || [], existingDupRows = 0;
       const existingUniqSet = new Set();
-
       if (k === 'ORDER'){
         const have = new Set(await api('getOrderUniqs'));
         rawRows = rawRows.filter(r => {
@@ -2433,58 +1901,36 @@ $('#upGo').onclick = async () => {
           return true;
         });
       }
-
       const { unique, dupCount } = deduplicateRows(k, rawRows, new Set());
       prepared.push({ key: k, unique, dupCount: dupCount + existingDupRows, uniqDupCount: existingUniqSet.size });
       totalToSend += unique.length;
     }
 
-    if (totalToSend === 0){
-      rejectedPopup(prepared);
-      $('#upGo').disabled = false;
-      return;
-    }
+    if (totalToSend === 0){ rejectedPopup(prepared); $('#upGo').disabled = false; return; }
 
     let done = 0, totalInserted = 0, totalDupSkipped = 0;
     const CH = 5000, tags = [];
-
     for (const item of prepared){
-      const { key: k, unique: rows, dupCount, uniqDupCount } = item;
-      const lbl = DATASET_LABELS[k] || k;
+      const { key: k, unique: rows, dupCount, uniqDupCount } = item, lbl = DATASET_LABELS[k] || k;
       let inserted = 0, serverSkipped = 0;
-
       for (let i = 0; i < rows.length; i += CH){
         const part = rows.slice(i, i + CH);
-        const res = await api('uploadRows', k, part, 'append');
-        inserted += (res && res.written) || 0;
-        serverSkipped += (res && res.skipped) || 0;
-        done += part.length;
+        const res = await api('uploadRows', k, part);
+        inserted += (res && res.written) || 0; serverSkipped += (res && res.skipped) || 0; done += part.length;
         $('#upProg').style.width = Math.round(done / totalToSend * 100) + '%';
-        $('#upMsg').textContent = `Mengirim ${lbl}… ${fmt(done)} / ${fmt(totalToSend)} baris`;
+        $('#upMsg').textContent = `Mengirim ${lbl} (${plantLabel(window.ACTIVE_PLANT)})… ${fmt(done)} / ${fmt(totalToSend)} baris`;
       }
-
       const dups = dupCount + serverSkipped;
-      item.dupCount = dups;
-      totalInserted += inserted;
-      totalDupSkipped += dups;
+      item.dupCount = dups; totalInserted += inserted; totalDupSkipped += dups;
       if (inserted) tags.push({ text: `${lbl} masuk: ${fmt(inserted)} baris`, dup: false });
-      if (dups > 0){
-        tags.push({
-          text: `${lbl} ditolak (duplikat): ${fmt(dups)} baris` + (uniqDupCount ? ` · ${uniqDupCount} UNIQ sudah ada` : ''),
-          dup: true
-        });
-      }
+      if (dups > 0) tags.push({ text: `${lbl} ditolak (duplikat): ${fmt(dups)} baris` + (uniqDupCount ? ` · ${uniqDupCount} UNIQ sudah ada` : ''), dup: true });
     }
 
-    if (totalInserted === 0){
-      rejectedPopup(prepared);
-      $('#upGo').disabled = false;
-      return;
-    }
+    if (totalInserted === 0){ rejectedPopup(prepared); $('#upGo').disabled = false; return; }
 
     clearCache(); invalidateDerived();
     STATUS = await api('getStatus'); renderDb();
-    $('#status').textContent = `Data Order ${fmt(STATUS.orderRows)} baris · Intacs ${fmt(STATUS.intacsRows)} baris · Master ${fmt(STATUS.masterRows)} part`;
+    $('#status').textContent = `${plantLabel(window.ACTIVE_PLANT)} · Order ${fmt(STATUS.orderRows)} baris · Intacs ${fmt(STATUS.intacsRows)} baris · Master ${fmt(STATUS.masterRows)} part`;
     const months = Object.keys(Object.assign({}, STATUS.orderMonths, STATUS.intacsMonths)).sort();
     const sel = $('#rMonth'), cur = sel.value;
     sel.innerHTML = months.map(m => `<option value="${m}">${monthLabel(m)}</option>`).join('');
@@ -2494,25 +1940,20 @@ $('#upGo').onclick = async () => {
     resetUploadForm();
 
     showCenterPopup({
-      title: totalDupSkipped > 0 ? 'Upload Selesai (Sebagian Ditolak)' : 'Upload Berhasil!',
-      sub: totalDupSkipped > 0
-        ? `${fmt(totalInserted)} baris baru masuk, ${fmt(totalDupSkipped)} baris duplikat ditolak.`
-        : `${fmt(totalInserted)} baris data berhasil disimpan ke database.`,
+      title: totalDupSkipped > 0 ? `Upload ${plantLabel(window.ACTIVE_PLANT)} Selesai (Sebagian Ditolak)` : `Upload ${plantLabel(window.ACTIVE_PLANT)} Berhasil!`,
+      sub: totalDupSkipped > 0 ? `${fmt(totalInserted)} baris baru masuk, ${fmt(totalDupSkipped)} baris duplikat ditolak.` : `${fmt(totalInserted)} baris data berhasil disimpan ke ${plantLabel(window.ACTIVE_PLANT)}.`,
       tags, mode: 'success', duration: totalDupSkipped > 0 ? 3500 : 2600
     });
-  } catch(e){
-    $('#upMsg').textContent = 'Gagal: ' + e.message;
-    toast('Upload gagal: ' + e.message);
-  }
+  } catch(e){ $('#upMsg').textContent = 'Gagal: ' + e.message; toast('Upload gagal: ' + e.message); }
   $('#upGo').disabled = false;
 };
 
 function renderDb(){
   if (!STATUS) return;
   const s = STATUS, ml = o => Object.keys(o).sort().map(k => `${monthLabel(k)}: ${fmt(o[k])} baris`).join(' · ') || '–';
-  $('#dbInfo').innerHTML = `<p><b>Data Order:</b> ${fmt(s.orderRows)} baris<br><span class="small">${ml(s.orderMonths)}</span></p>` +
-    `<p><b>Intacs:</b> ${fmt(s.intacsRows)} baris<br><span class="small">${ml(s.intacsMonths)}</span></p>` +
-    `<p><b>Master Part:</b> ${fmt(s.masterRows)} part</p><p><a href="${esc(s.url)}" target="_blank">Buka Supabase Dashboard ↗</a></p>`;
+  $('#dbInfo').innerHTML = `<p><b>Data Order (${plantLabel(window.ACTIVE_PLANT)}):</b> ${fmt(s.orderRows)} baris<br><span class="small">${ml(s.orderMonths)}</span></p>` +
+    `<p><b>Intacs (${plantLabel(window.ACTIVE_PLANT)}):</b> ${fmt(s.intacsRows)} baris<br><span class="small">${ml(s.intacsMonths)}</span></p>` +
+    `<p><b>Master Part (${plantLabel(window.ACTIVE_PLANT)}):</b> ${fmt(s.masterRows)} part</p><p><a href="${esc(s.url)}" target="_blank">Buka Supabase Dashboard ↗</a></p>`;
 }
 
 /* ============ MASTER ============ */
@@ -2527,55 +1968,39 @@ const ICON = {
 const mClean = r => ({ dock: r.dock, id: r.id, part: r.part, name: r.name, uniq: r.uniq });
 async function loadMaster(){
   const [m, c] = await Promise.all([api('getMaster'), api('getUnmappedParts')]);
-  MASTER = m.map(r => Object.assign({}, r));
-  MCAND = c;
-  renderMaster();
+  MASTER = m.map(r => Object.assign({}, r)); MCAND = c; renderMaster();
 }
 function renderMaster(){
-  const q = $('#mSearch').value.trim().toLowerCase();
-  const editing = MASTER.filter(r => r._edit).length;
+  const q = $('#mSearch').value.trim().toLowerCase(), editing = MASTER.filter(r => r._edit).length;
   $('#mCand').textContent = MCAND.length ? `Tambah dari Data Order (${MCAND.length} part baru)` : 'Tidak ada part baru di Data Order';
-  $('#mCand').disabled = !MCAND.length;
-  $('#mSaveAll').disabled = !editing;
+  $('#mCand').disabled = !MCAND.length; $('#mSaveAll').disabled = !editing;
   $('#mState').textContent = editing ? `● ${editing} baris sedang diedit (belum tersimpan). ` : '';
   const cnt = {}; MASTER.forEach(r => { const k = r.part.trim(); if (k) cnt[k] = (cnt[k] || 0) + 1; });
   let h = '<thead><tr><th>#</th><th>Dock</th><th>ID Inv.</th><th class="t">Part No</th><th class="t">Part Name</th><th>Uniq</th><th>Aksi</th></tr></thead><tbody>';
   MASTER.forEach((r, i) => {
     if (q && !r._edit && !(r.dock + ' ' + r.id + ' ' + r.part + ' ' + r.name + ' ' + r.uniq).toLowerCase().includes(q)) return;
     let st = '', tt = '';
-    if (r._edit){ st = ' style="background:#eef4ff"'; }
+    if (r._edit) st = ' style="background:#eef4ff"';
     else if (cnt[r.part.trim()] > 1){ st = ' style="background:#fee2e2"'; tt = ' title="Part No dobel"'; }
-    else if (!r.id.trim()){ st = ' style="background:#fff7ed"'; tt = ' title="ID Inv. kosong — Intacs tidak bisa dicocokkan"'; }
-    const cell = (f, cls) => r._edit
-      ? `<td class="t"><input class="cell" data-i="${i}" data-f="${f}" value="${esc(r[f])}" style="border-color:#b6c0e0;background:#fff"></td>`
-      : `<td class="${cls}">${esc(r[f])}</td>`;
+    else if (!r.id.trim()){ st = ' style="background:#fff7ed"'; tt = ' title="ID Inv. kosong"'; }
+    const cell = (f, cls) => r._edit ? `<td class="t"><input class="cell" data-i="${i}" data-f="${f}" value="${esc(r[f])}" style="border-color:#b6c0e0;background:#fff"></td>` : `<td class="${cls}">${esc(r[f])}</td>`;
     const act = r._edit
-      ? `<span class="acts"><button class="ib ok" data-save="${i}" title="Simpan" aria-label="Simpan">${ICON.check}</button><button class="ib" data-cancel="${i}" title="Batal" aria-label="Batal">${ICON.x}</button></span>`
-      : `<span class="acts"><button class="ib edit" data-edit="${i}" title="Edit" aria-label="Edit">${ICON.pencil}</button><button class="ib del" data-del="${i}" title="Hapus" aria-label="Hapus">${ICON.trash}</button></span>`;
+      ? `<span class="acts"><button class="ib ok" data-save="${i}" title="Simpan">${ICON.check}</button><button class="ib" data-cancel="${i}" title="Batal">${ICON.x}</button></span>`
+      : `<span class="acts"><button class="ib edit" data-edit="${i}" title="Edit">${ICON.pencil}</button><button class="ib del" data-del="${i}" title="Hapus">${ICON.trash}</button></span>`;
     h += `<tr${st}${tt}><td class="c">${i+1}</td>${cell('dock','c')}${cell('id','c')}${cell('part','t')}${cell('name','t')}${cell('uniq','c')}<td class="c" style="white-space:nowrap">${act}</td></tr>`;
   });
   $('#mTable').innerHTML = h + '</tbody>';
 }
-$('#mTable').addEventListener('input', e => {
-  const t = e.target; if (t.dataset && t.dataset.f) MASTER[+t.dataset.i][t.dataset.f] = t.value;
-});
+$('#mTable').addEventListener('input', e => { const t = e.target; if (t.dataset && t.dataset.f) MASTER[+t.dataset.i][t.dataset.f] = t.value; });
 $('#mTable').addEventListener('click', async e => {
   const b = e.target.closest && e.target.closest('button'); if (!b) return;
   const d = b.dataset;
   if (d.edit != null){ const r = MASTER[+d.edit]; r._orig = mClean(r); r._edit = true; renderMaster(); }
-  else if (d.cancel != null){
-    const i = +d.cancel, r = MASTER[i];
-    if (r._new) MASTER.splice(i, 1); else { Object.assign(r, r._orig); delete r._edit; delete r._orig; }
-    renderMaster();
-  }
+  else if (d.cancel != null){ const i = +d.cancel, r = MASTER[i]; if (r._new) MASTER.splice(i, 1); else { Object.assign(r, r._orig); delete r._edit; delete r._orig; } renderMaster(); }
   else if (d.save != null) await mCommit([+d.save]);
   else if (d.del != null){
     const i = +d.del, r = MASTER[i];
-    const ok = await askConfirm(`Hapus ${r.part}${r.uniq ? ' (' + r.uniq + ')' : ''} dari Master Part?`, {
-      title: 'Hapus Master Part',
-      okText: 'Hapus',
-      danger: true
-    });
+    const ok = await askConfirm(`Hapus ${r.part}${r.uniq ? ' (' + r.uniq + ')' : ''} dari Master Part ${plantLabel(window.ACTIVE_PLANT)}?`, { title: 'Hapus Master Part', okText: 'Hapus', danger: true });
     if (!ok) return;
     MASTER.splice(i, 1);
     try { await mPersist(); toast('Part dihapus'); } catch(err){ toast('Gagal menghapus: ' + err.message); await loadMaster(); return; }
@@ -2584,28 +2009,18 @@ $('#mTable').addEventListener('click', async e => {
 });
 
 async function mPersist(){
-  const rows = MASTER.filter(r => !r._edit || r._orig).map(r => {
-    const s = r._edit ? r._orig : r; return [s.dock, s.id, s.part, s.name, s.uniq].map(v => String(v == null ? '' : v).trim());
-  });
+  const rows = MASTER.filter(r => !r._edit || r._orig).map(r => { const s = r._edit ? r._orig : r; return [s.dock, s.id, s.part, s.name, s.uniq].map(v => String(v == null ? '' : v).trim()); });
   await api('saveMaster', rows);
   clearCache(); invalidateDerived();
   const [st, mc] = await Promise.all([api('getStatus'), api('getUnmappedParts')]);
-  STATUS = st; MCAND = mc;
-  renderDb();
-  loadMonth();
+  STATUS = st; MCAND = mc; renderDb(); loadMonth();
 }
 async function mCommit(idxs){
-  for (const i of idxs){ if (!MASTER[i].part.trim()) return toast('Part No wajib diisi (baris ' + (i + 1) + ').'); }
+  for (const i of idxs) if (!MASTER[i].part.trim()) return toast('Part No wajib diisi (baris ' + (i + 1) + ').');
   const cnt = {}; MASTER.forEach(r => { const k = r.part.trim(); if (k) cnt[k] = (cnt[k] || 0) + 1; });
-  for (const i of idxs){ if (cnt[MASTER[i].part.trim()] > 1) return toast('Part No dobel: ' + MASTER[i].part.trim()); }
+  for (const i of idxs) if (cnt[MASTER[i].part.trim()] > 1) return toast('Part No dobel: ' + MASTER[i].part.trim());
   const noId = idxs.filter(i => !MASTER[i].id.trim()).length;
-  if (noId) {
-    const ok = await askConfirm(`${noId} part belum punya ID Inv. (qty Intacs part itu tidak akan terhitung). Tetap simpan?`, {
-      title: 'ID Inv. Kosong',
-      okText: 'Tetap Simpan'
-    });
-    if (!ok) return;
-  }
+  if (noId){ const ok = await askConfirm(`${noId} part belum punya ID Inv. Tetap simpan?`, { title: 'ID Inv. Kosong', okText: 'Tetap Simpan' }); if (!ok) return; }
   const snap = idxs.map(i => [MASTER[i], MASTER[i]._edit, MASTER[i]._orig, MASTER[i]._new]);
   idxs.forEach(i => { const r = MASTER[i]; r.dock = r.dock.trim(); r.id = r.id.trim(); r.part = r.part.trim(); r.name = r.name.trim(); r.uniq = r.uniq.trim(); delete r._edit; delete r._orig; delete r._new; });
   try { await mPersist(); toast('Tersimpan'); }
@@ -2613,23 +2028,9 @@ async function mCommit(idxs){
   renderMaster();
 }
 $('#mSearch').oninput = debounce(() => renderMaster(), 200);
-$('#mAdd').onclick = () => {
-  $('#mSearch').value = '';
-  MASTER.push({ dock: '', id: '', part: '', name: '', uniq: '', _edit: true, _new: true });
-  renderMaster();
-  const sc = $('#mTable').parentElement; sc.scrollTop = sc.scrollHeight;
-  const ins = $('#mTable').querySelectorAll('tbody tr:last-child input'); if (ins[1]) ins[1].focus();
-};
-$('#mCand').onclick = () => {
-  const n = MCAND.length; if (!n) return;
-  MCAND.forEach(c => MASTER.push({ dock: c.dock, id: '', part: c.part, name: c.name, uniq: c.uniq, _edit: true, _new: true }));
-  MCAND = []; $('#mSearch').value = ''; renderMaster();
-  toast(`${n} part ditambahkan. Isi ID Inv., lalu klik Simpan.`, 6000);
-};
-$('#mSaveAll').onclick = async () => {
-  const idx = []; MASTER.forEach((r, i) => { if (r._edit) idx.push(i); });
-  if (idx.length) await mCommit(idx);
-};
+$('#mAdd').onclick = () => { $('#mSearch').value = ''; MASTER.push({ dock: '', id: '', part: '', name: '', uniq: '', _edit: true, _new: true }); renderMaster(); const sc = $('#mTable').parentElement; sc.scrollTop = sc.scrollHeight; };
+$('#mCand').onclick = () => { const n = MCAND.length; if (!n) return; MCAND.forEach(c => MASTER.push({ dock: c.dock, id: '', part: c.part, name: c.name, uniq: c.uniq, _edit: true, _new: true })); MCAND = []; $('#mSearch').value = ''; renderMaster(); toast(`${n} part ditambahkan. Isi ID Inv., lalu klik Simpan.`, 6000); };
+$('#mSaveAll').onclick = async () => { const idx = []; MASTER.forEach((r, i) => { if (r._edit) idx.push(i); }); if (idx.length) await mCommit(idx); };
 
 /* ============ LOGIN / SESI / PENGATURAN USER ============ */
 function showLogin(msg){
@@ -2649,6 +2050,17 @@ function applyRole(){
   const rb = $('#uRole');
   rb.textContent = ME.role === 'admin' ? 'ADMIN' : 'USER';
   rb.className = 'rolebadge' + (ME.role === 'admin' ? '' : ' user');
+
+  const acc = ME.plantAccess || 'ALL';
+  document.querySelectorAll('#plantSwitch button').forEach(b => {
+    const p = b.dataset.plant;
+    const allowed = (acc === 'ALL' || acc === p);
+    b.disabled = !allowed;
+    b.title = allowed ? `Buka ${plantLabel(p)}` : `Tidak memiliki akses ke ${plantLabel(p)}`;
+  });
+  const savedPlant = store.getPlant();
+  const initialPlant = (acc === 'ALL') ? savedPlant : acc;
+  setActivePlant(initialPlant, false);
 }
 
 function enterApp(){
@@ -2667,8 +2079,7 @@ async function doLogin(){
   const btn = $('#lGo'); btn.disabled = true; btn.textContent = 'Memeriksa…';
   $('#loginMsg').textContent = '';
   try {
-    const r = await new Promise((ok, err) =>
-      google.script.run.withSuccessHandler(ok).withFailureHandler(err).login(u, p));
+    const r = await new Promise((ok, err) => google.script.run.withSuccessHandler(ok).withFailureHandler(err).login(u, p));
     TOKEN = r.token; store.set(TOKEN); ME = r.user;
     $('#lPass').value = '';
     enterApp();
@@ -2689,12 +2100,7 @@ $('#btnLogout').onclick = () => {
 };
 
 function closePw(){ $('#pwModal').classList.remove('show'); }
-$('#btnPw').onclick = () => {
-  ['#pwOld', '#pwNew', '#pwNew2'].forEach(s => $(s).value = '');
-  $('#pwMsg').textContent = '';
-  $('#pwModal').classList.add('show');
-  setTimeout(() => $('#pwOld').focus(), 50);
-};
+$('#btnPw').onclick = () => { ['#pwOld', '#pwNew', '#pwNew2'].forEach(s => $(s).value = ''); $('#pwMsg').textContent = ''; $('#pwModal').classList.add('show'); setTimeout(() => $('#pwOld').focus(), 50); };
 $('#pwCancel').onclick = closePw;
 $('#pwModal').onclick = e => { if (e.target === $('#pwModal')) closePw(); };
 $('#pwSave').onclick = async () => {
@@ -2703,11 +2109,8 @@ $('#pwSave').onclick = async () => {
   if (n.length < 6) { $('#pwMsg').textContent = 'Password baru minimal 6 karakter.'; return; }
   if (n !== n2) { $('#pwMsg').textContent = 'Konfirmasi password baru tidak sama.'; return; }
   $('#pwSave').disabled = true;
-  try {
-    await api('changeMyPassword', o, n);
-    closePw();
-    toast('Password berhasil diganti dan tersimpan.', 3500, 'success');
-  } catch(e){ $('#pwMsg').textContent = String(e.message || e).replace(/^Error:\s*/, ''); }
+  try { await api('changeMyPassword', o, n); closePw(); toast('Password berhasil diganti dan tersimpan.', 3500, 'success'); }
+  catch(e){ $('#pwMsg').textContent = String(e.message || e).replace(/^Error:\s*/, ''); }
   $('#pwSave').disabled = false;
 };
 
@@ -2718,19 +2121,18 @@ async function loadUsers(){
   catch(e){ toast('Gagal memuat user: ' + String(e.message || e).replace(/^Error:\s*/, '')); }
 }
 function renderUsers(){
-  let h = '<thead><tr><th>#</th><th class="t">Username</th><th class="t">Nama</th><th>Role</th><th>Aktif</th>' +
-          '<th>Password baru (opsional)</th><th>Terakhir diubah</th><th>Aksi</th></tr></thead><tbody>';
+  let h = '<thead><tr><th>#</th><th class="t">Username</th><th class="t">Nama</th><th>Role</th><th>Akses Plant</th><th>Aktif</th><th>Password baru (opsional)</th><th>Terakhir diubah</th><th>Aksi</th></tr></thead><tbody>';
   USERS.forEach((u, i) => {
-    const me = ME && u.username === ME.username;
+    const me = ME && u.username === ME.username, pa = u.plantAccess || 'ALL';
     h += `<tr data-u="${esc(u.username)}"><td class="c">${i + 1}</td>` +
       `<td class="t"><b>${esc(u.username)}</b>${me ? ' <span class="pill ok">Anda</span>' : ''}</td>` +
       `<td class="t"><input class="cell uName" value="${esc(u.name)}"></td>` +
       `<td class="c"><select class="uRole" ${me ? 'disabled' : ''}><option value="user"${u.role === 'user' ? ' selected' : ''}>User</option><option value="admin"${u.role === 'admin' ? ' selected' : ''}>Admin</option></select></td>` +
+      `<td class="c"><select class="uPlant"><option value="ALL"${pa === 'ALL' ? ' selected' : ''}>Semua (P1 &amp; P2)</option><option value="P1"${pa === 'P1' ? ' selected' : ''}>Plant 1 Saja</option><option value="P2"${pa === 'P2' ? ' selected' : ''}>Plant 2 Saja</option></select></td>` +
       `<td class="c"><input type="checkbox" class="uAct" ${u.active ? 'checked' : ''} ${me ? 'disabled' : ''}></td>` +
       `<td class="c"><input type="password" class="cell uPw" autocomplete="new-password" placeholder="kosongkan jika tetap" style="min-width:150px"></td>` +
       `<td class="c small muted">${esc(u.updatedAt)}</td>` +
-      `<td class="c"><span class="acts"><button class="ib ok" data-usave title="Simpan" aria-label="Simpan">${ICON.check}</button>` +
-      `<button class="ib del" data-udel title="Hapus" aria-label="Hapus" ${me ? 'disabled' : ''}>${ICON.trash}</button></span></td></tr>`;
+      `<td class="c"><span class="acts"><button class="ib ok" data-usave title="Simpan">${ICON.check}</button><button class="ib del" data-udel title="Hapus" ${me ? 'disabled' : ''}>${ICON.trash}</button></span></td></tr>`;
   });
   $('#uTable').innerHTML = h + '</tbody>';
 }
@@ -2745,13 +2147,14 @@ $('#uTable').addEventListener('click', async e => {
       username, isNew: false,
       name: tr.querySelector('.uName').value,
       role: tr.querySelector('.uRole').value,
+      plantAccess: tr.querySelector('.uPlant').value,
       active: tr.querySelector('.uAct').checked,
       password: tr.querySelector('.uPw').value
     };
     try {
       await api('saveUser', payload);
       toast(`User ${username} tersimpan.`, 2500, 'success');
-      if (ME && username === ME.username){ ME.name = payload.name || username; applyRole(); }
+      if (ME && username === ME.username){ ME.name = payload.name || username; ME.plantAccess = payload.plantAccess; applyRole(); }
       await loadUsers();
     } catch(err){ toast('Gagal menyimpan: ' + errMsg(err)); }
   } else if (b.hasAttribute('data-udel')){
@@ -2768,6 +2171,7 @@ $('#nuAdd').onclick = async () => {
     username: $('#nuUser').value.trim(),
     name: $('#nuName').value.trim(),
     role: $('#nuRole').value,
+    plantAccess: $('#nuPlant').value,
     active: true,
     password: $('#nuPass').value
   };
@@ -2775,7 +2179,7 @@ $('#nuAdd').onclick = async () => {
   try {
     await api('saveUser', payload);
     ['#nuUser', '#nuName', '#nuPass'].forEach(s => $(s).value = '');
-    $('#nuRole').value = 'user';
+    $('#nuRole').value = 'user'; $('#nuPlant').value = 'ALL';
     toast(`User ${payload.username} berhasil ditambahkan.`, 3000, 'success');
     await loadUsers();
   } catch(err){ toast('Gagal menambah user: ' + errMsg(err)); }
