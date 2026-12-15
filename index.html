@@ -1750,16 +1750,29 @@ function mapOrderRows(od){
     .filter(r => r[10]);
 }
 
+function detectIntacsPlant(row, whIdx){
+  const wh = whIdx >= 0 ? txt(row[whIdx]).toUpperCase() : row.map(c => txt(c).toUpperCase()).join(' ');
+  if (/KBI\s*2/.test(wh)) return 'P2';
+  if (/KBI\s*1/.test(wh)) return 'P1';
+  return '';
+}
+
 function mapIntacsRows(it, isMdyText = false){
   if (!it || it.length < 2) return [];
   const toDt = isMdyText ? parseMdyToYmd : v => serialToStr(v, false);
+  const hdrs = (it[0] || []).map(h => txt(h).toLowerCase());
+  const whIdx = hdrs.findIndex(h => h.includes('warehouse') || h === 'wh' || h.includes('gudang'));
   return it.slice(1)
     .filter(r => {
       if (!r || r.length < 13 || !txt(r[3])) return false;
       const cust = txt(r[2]).toUpperCase();
       return cust.includes('TOYOTA') || cust.includes('TMMIN');
     })
-    .map(r => [txt(r[0]), toDt(r[1]), txt(r[3]), txt(r[4]), txt(r[5]), num(r[6]), num(r[7]), num(r[8]), txt(r[11]), toDt(r[12]), txt(r[13]), txt(r[16])])
+    .map(r => [
+      txt(r[0]), toDt(r[1]), txt(r[3]), txt(r[4]), txt(r[5]),
+      num(r[6]), num(r[7]), num(r[8]), txt(r[11]), toDt(r[12]),
+      txt(r[13]), txt(r[16]), detectIntacsPlant(r, whIdx)
+    ])
     .filter(r => r[9]);
 }
 
