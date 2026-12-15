@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SUPABASE ADAPTER FOR TMMIN ⇄ INTACS MONITORING
+   SUPABASE ADAPTER FOR TMMIN ⇄ INTACS MONITORING (MULTI-PLANT: P1 & P2)
    ========================================================================== */
 
 const CFG = window.APP_CONFIG || {};
@@ -24,6 +24,15 @@ function nonZero(o) {
   const r = {};
   Object.keys(o).forEach(k => { if (o[k]) r[k] = o[k]; });
   return r;
+}
+
+const normPlant = p => (String(p || '').toUpperCase() === 'P2' ? 'P2' : 'P1');
+
+function assertPlantAccess(user, plant) {
+  const acc = (user && user.plantAccess) || 'ALL';
+  if (acc !== 'ALL' && acc !== plant) {
+    throw new Error(`Akses ditolak: akun Anda hanya memiliki akses untuk ${acc === 'P1' ? 'Plant 1' : 'Plant 2'}.`);
+  }
 }
 
 async function fetchAllRows(table, selectCols, filterFn) {
@@ -68,7 +77,12 @@ const BACKEND = {
     if (hash !== data.pass_hash) throw new Error('Username atau password salah.');
     if (!data.active) throw new Error('Akun ini dinonaktifkan. Hubungi Administrator.');
 
-    const user = { username: data.username, name: data.name || data.username, role: data.role };
+    const user = {
+      username: data.username,
+      name: data.name || data.username,
+      role: data.role,
+      plantAccess: data.plant_access || 'ALL'
+    };
     const token = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
     setSessionUser(user);
     return { token, defaultPw: (u === 'admin' && p === 'admin123'), user };
@@ -80,9 +94,14 @@ const BACKEND = {
   },
 
   async whoami(user) {
-    const { data } = await sb.from('users').select('username,name,role,active').eq('username', user.username).maybeSingle();
+    const { data } = await sb.from('users').select('username,name,role,active,plant_access').eq('username', user.username).maybeSingle();
     if (!data || !data.active) throw new Error('SESSION_EXPIRED');
-    const fresh = { username: data.username, name: data.name || data.username, role: data.role };
+    const fresh = {
+      username: data.username,
+      name: data.name || data.username,
+      role: data.role,
+      plantAccess: data.plant_access || 'ALL'
+    };
     setSessionUser(fresh);
     return fresh;
   },
@@ -102,13 +121,14 @@ const BACKEND = {
   },
 
   async listUsers() {
-    const { data, error } = await sb.from('users').select('username,name,role,active,updated_at').order('username');
+    const { data, error } = await sb.from('users').select('username,name,role,active,plant_access,updated_at').order('username');
     if (error) throw new Error(error.message);
     return data.map(u => ({
       username: u.username,
       name: u.name,
       role: u.role,
       active: u.active,
+      plantAccess: u.plant_access || 'ALL',
       updatedAt: (u.updated_at || '').replace('T', ' ').slice(0, 19)
     }));
   },
@@ -121,6 +141,7 @@ const BACKEND = {
     const name = String(payload.name || '').trim() || uname;
     const role = payload.role === 'admin' ? 'admin' : 'user';
     const active = !!payload.active;
+    const plant_access = ['P1', 'P2', 'ALL'].includes(payload.plantAccess) ? payload.plantAccess : 'ALL';
     const pw = String(payload.password || '');
 
     if (payload.isNew) {
@@ -128,10 +149,10 @@ const BACKEND = {
       const { data: exist } = await sb.from('users').select('username').eq('username', uname).maybeSingle();
       if (exist) throw new Error(`Username "${uname}" sudah terdaftar.`);
       const pass_hash = await sha256(pw);
-      const { error } = await sb.from('users').insert({ username: uname, name, role, active, pass_hash });
+      const { error } = await sb.from('users').insert({ username: uname, name, role, active, plant_access, pass_hash });
       if (error) throw new Error(error.message);
     } else {
-      const upd = { name, role, active, updated_at: new Date().toISOString() };
+      const upd = { name, role, active, plant_access, updated_at: new Date().toISOString() };
       if (pw !== '') {
         if (pw.length < 6) throw new Error('Password baru minimal 6 karakter.');
         upd.pass_hash = await sha256(pw);
@@ -150,11 +171,13 @@ const BACKEND = {
     return { ok: true };
   },
 
-  async getStatus() {
-    const { data, error } = await sb.rpc('get_db_summary');
+  async getStatus(plant) {
+    plant = normPlant(plant);
+    const { data, error } = await sb.rpc('get_db_summary', { p_plant: plant });
     if (error) throw new Error(error.message);
     const projRef = (CFG.SUPABASE_URL || '').replace(/^https?:\/\//, '').split('.')[0];
     return {
+      plant,
       orderRows: data.orderRows || 0,
       intacsRows: data.intacsRows || 0,
       masterRows: data.masterRows || 0,
@@ -164,23 +187,32 @@ const BACKEND = {
     };
   },
 
-  async getInit() {
-    const status = await BACKEND.getStatus();
+  async getInit(plant) {
+    plant = normPlant(plant);
+    const status = await BACKEND.getStatus(plant);
     const allMonths = Object.keys(Object.assign({}, status.orderMonths, status.intacsMonths)).sort();
     const latestYm = allMonths.length ? allMonths[allMonths.length - 1] : '';
-    const month = latestYm ? await BACKEND.getMonthData(latestYm) : null;
-    return { status, ym: latestYm, month };
+    const month = latestYm ? await BACKEND.getMonthData(plant, latestYm) : null;
+    return { plant, status, ym: latestYm, month };
   },
 
-  async getMaster() {
-    const rows = await fetchAllRows('master_parts', '*', q => q.order('dock').order('part_no'));
+  async getMaster(plant) {
+    plant = normPlant(plant);
+    const rows = await fetchAllRows('master_parts', '*', q => q.eq('plant', plant).order('dock').order('part_no'));
     return rows.map(r => ({
-      dock: r.dock || '', id: r.id_inv || '', part: r.part_no || '', name: r.part_name || '', uniq: r.uniq || ''
+      plant: r.plant || plant,
+      dock: r.dock || '',
+      id: r.id_inv || '',
+      part: r.part_no || '',
+      name: r.part_name || '',
+      uniq: r.uniq || ''
     }));
   },
 
-  async saveMaster(rows) {
+  async saveMaster(plant, rows) {
+    plant = normPlant(plant);
     const mapped = (rows || []).map(r => ({
+      plant,
       dock: String(r[0] || '').trim(),
       id_inv: String(r[1] || '').trim(),
       part_no: String(r[2] || '').trim(),
@@ -188,24 +220,26 @@ const BACKEND = {
       uniq: String(r[4] || '').trim()
     })).filter(r => r.part_no !== '');
 
-    const { error: delErr } = await sb.from('master_parts').delete().neq('part_no', '__NEVER__');
+    const { error: delErr } = await sb.from('master_parts').delete().eq('plant', plant);
     if (delErr) throw new Error(delErr.message);
     if (mapped.length) {
-      const { error } = await sb.from('master_parts').upsert(mapped, { onConflict: 'part_no' });
+      const { error } = await sb.from('master_parts').upsert(mapped, { onConflict: 'plant,part_no' });
       if (error) throw new Error(error.message);
     }
     return { ok: true };
   },
 
-  async getOrderUniqs() {
-    const rows = await fetchAllRows('orders', 'uniq_full');
+  async getOrderUniqs(plant) {
+    plant = normPlant(plant);
+    const rows = await fetchAllRows('orders', 'uniq_full', q => q.eq('plant', plant));
     return rows.map(r => r.uniq_full);
   },
 
-  async getUnmappedParts() {
+  async getUnmappedParts(plant) {
+    plant = normPlant(plant);
     const [master, orders] = await Promise.all([
-      BACKEND.getMaster(),
-      fetchAllRows('orders', 'part_no,dock,uniq_part,part_name,pcs')
+      BACKEND.getMaster(plant),
+      fetchAllRows('orders', 'part_no,dock,uniq_part,part_name,pcs', q => q.eq('plant', plant))
     ]);
     const known = new Set(master.map(m => m.part));
     const out = {};
@@ -219,11 +253,12 @@ const BACKEND = {
     return Object.values(out);
   },
 
-  async uploadRows(key, rows) {
+  async uploadRows(plant, key, rows) {
+    plant = normPlant(plant);
     if (!rows || !rows.length) return { ok: true, written: 0, skipped: 0 };
 
     if (key === 'MASTER') {
-      await BACKEND.saveMaster(rows);
+      await BACKEND.saveMaster(plant, rows);
       return { ok: true, written: rows.length, skipped: 0 };
     }
 
@@ -236,6 +271,7 @@ const BACKEND = {
         const u = String(r[13] || '').trim() || `${r[1]}${r[11]}${r[12]}${r[0]}${r[4]}`;
         if (pcs <= 0 || !dt || !u || map.has(u)) { skipped++; return; }
         map.set(u, {
+          plant,
           uniq_full: u,
           ym: dt.slice(0, 7),
           manifest: String(r[0] || ''),
@@ -255,7 +291,7 @@ const BACKEND = {
       });
 
       const payload = [...map.values()];
-      const existing = new Set((await fetchAllRows('orders', 'uniq_full', q => q.in('uniq_full', payload.map(x => x.uniq_full)))).map(x => x.uniq_full));
+      const existing = new Set((await fetchAllRows('orders', 'uniq_full', q => q.eq('plant', plant).in('uniq_full', payload.map(x => x.uniq_full)))).map(x => x.uniq_full));
       const fresh = payload.filter(x => !existing.has(x.uniq_full));
       skipped += (payload.length - fresh.length);
 
@@ -273,9 +309,10 @@ const BACKEND = {
         const dt = String(r[9] || '').trim();
         const idInv = String(r[2] || '').trim();
         if (!dt || !idInv) { skipped++; return; }
-        const sig = `${r[0]}|${r[1]}|${idInv}|${r[4]}|${r[5]}|${r[6]}|${r[8]}|${dt}`;
+        const sig = `${plant}|${r[0]}|${r[1]}|${idInv}|${r[4]}|${r[5]}|${r[6]}|${r[8]}|${dt}`;
         if (map.has(sig)) { skipped++; return; }
         map.set(sig, {
+          plant,
           sig,
           ym: dt.slice(0, 7),
           order_no: String(r[0] || ''),
@@ -294,7 +331,7 @@ const BACKEND = {
       });
 
       const payload = [...map.values()];
-      const existing = new Set((await fetchAllRows('intacs', 'sig', q => q.in('sig', payload.map(x => x.sig)))).map(x => x.sig));
+      const existing = new Set((await fetchAllRows('intacs', 'sig', q => q.eq('plant', plant).in('sig', payload.map(x => x.sig)))).map(x => x.sig));
       const fresh = payload.filter(x => !existing.has(x.sig));
       skipped += (payload.length - fresh.length);
 
@@ -308,30 +345,32 @@ const BACKEND = {
     throw new Error('Dataset tidak dikenal: ' + key);
   },
 
-  async saveDo(scope, dt, dock, cycle, no) {
+  async saveDo(plant, scope, dt, dock, cycle, no) {
+    plant = normPlant(plant);
     dock = scope === 'DAY' ? '' : String(dock || '').trim();
     cycle = scope === 'DAY' ? '' : String(cycle || '').trim();
     no = String(no == null ? '' : no).trim();
-    const id = `${scope}|${dt}|${dock}|${cycle}`;
+    const id = `${plant}|${scope}|${dt}|${dock}|${cycle}`;
 
     if (no === '') {
       const { error } = await sb.from('do_inputs').delete().eq('id', id);
       if (error) throw new Error(error.message);
     } else {
       const { error } = await sb.from('do_inputs').upsert({
-        id, scope, dt, ym: dt.slice(0, 7), dock, cycle, do_no: no, updated_at: new Date().toISOString()
+        id, plant, scope, dt, ym: dt.slice(0, 7), dock, cycle, do_no: no, updated_at: new Date().toISOString()
       }, { onConflict: 'id' });
       if (error) throw new Error(error.message);
     }
     return { ok: true };
   },
 
-  async getMonthData(ym) {
+  async getMonthData(plant, ym) {
+    plant = normPlant(plant);
     const [master, orders, intacs, dos] = await Promise.all([
-      BACKEND.getMaster(),
-      fetchAllRows('orders', 'part_no,pcs,departure_kbi', q => q.eq('ym', ym)),
-      fetchAllRows('intacs', 'id_inv,received_qty,do_no,do_date', q => q.eq('ym', ym)),
-      fetchAllRows('do_inputs', '*', q => q.eq('ym', ym).eq('scope', 'DAY'))
+      BACKEND.getMaster(plant),
+      fetchAllRows('orders', 'part_no,pcs,departure_kbi', q => q.eq('plant', plant).eq('ym', ym)),
+      fetchAllRows('intacs', 'id_inv,received_qty,do_no,do_date', q => q.eq('plant', plant).eq('ym', ym)),
+      fetchAllRows('do_inputs', '*', q => q.eq('plant', plant).eq('ym', ym).eq('scope', 'DAY'))
     ]);
 
     const nDays = new Date(Number(ym.slice(0, 4)), Number(ym.slice(5, 7)), 0).getDate();
@@ -364,20 +403,21 @@ const BACKEND = {
     });
 
     return {
-      ym, nDays, rows,
+      plant, ym, nDays, rows,
       unmapped: { order: nonZero(unOrder), intacs: nonZero(unIntacs) },
       intacsDo,
       doDay: dos.map(e => ({ scope: e.scope, dt: e.dt, dock: e.dock, cycle: e.cycle, no: e.do_no }))
     };
   },
 
-  async getDailyData(ymd) {
+  async getDailyData(plant, ymd) {
+    plant = normPlant(plant);
     const ym = ymd.slice(0, 7);
     const [master, orders, intacs, dos] = await Promise.all([
-      BACKEND.getMaster(),
-      fetchAllRows('orders', 'part_no,pcs,cycle,departure_kbi', q => q.eq('ym', ym).like('departure_kbi', `${ymd}%`)),
-      fetchAllRows('intacs', 'id_inv,received_qty,do_no', q => q.eq('do_date', ymd)),
-      fetchAllRows('do_inputs', '*', q => q.eq('dt', ymd).eq('scope', 'DOCK'))
+      BACKEND.getMaster(plant),
+      fetchAllRows('orders', 'part_no,pcs,cycle,departure_kbi', q => q.eq('plant', plant).eq('ym', ym).like('departure_kbi', `${ymd}%`)),
+      fetchAllRows('intacs', 'id_inv,received_qty,do_no', q => q.eq('plant', plant).eq('do_date', ymd)),
+      fetchAllRows('do_inputs', '*', q => q.eq('plant', plant).eq('dt', ymd).eq('scope', 'DOCK'))
     ]);
 
     const groups = {}, byPart = {}, byId = {};
@@ -439,19 +479,20 @@ const BACKEND = {
     });
 
     return {
-      date: ymd,
+      plant, date: ymd,
       groups: out,
       unmapped: { order: nonZero(unOrder), intacs: nonZero(unIntacs) },
       doInput: dos.map(e => ({ scope: e.scope, dt: e.dt, dock: e.dock, cycle: e.cycle, no: e.do_no }))
     };
   },
 
-  async getRekapDetail(ym) {
+  async getRekapDetail(plant, ym) {
+    plant = normPlant(plant);
     const [master, rawOrders, intacs, dos] = await Promise.all([
-      BACKEND.getMaster(),
-      fetchAllRows('orders', '*', q => q.eq('ym', ym)),
-      fetchAllRows('intacs', 'id_inv,do_no,do_date', q => q.eq('ym', ym)),
-      fetchAllRows('do_inputs', '*', q => q.eq('ym', ym))
+      BACKEND.getMaster(plant),
+      fetchAllRows('orders', '*', q => q.eq('plant', plant).eq('ym', ym)),
+      fetchAllRows('intacs', 'id_inv,do_no,do_date', q => q.eq('plant', plant).eq('ym', ym)),
+      fetchAllRows('do_inputs', '*', q => q.eq('plant', plant).eq('ym', ym))
     ]);
 
     const masterByPart = {};
@@ -524,11 +565,12 @@ const BACKEND = {
     return rows;
   },
 
-  async getClosingBaseData(ym) {
+  async getClosingBaseData(plant, ym) {
+    plant = normPlant(plant);
     const [master, intacs, rekap] = await Promise.all([
-      BACKEND.getMaster(),
-      fetchAllRows('intacs', 'id_inv,received_qty,do_no,do_date', q => q.eq('ym', ym)),
-      BACKEND.getRekapDetail(ym)
+      BACKEND.getMaster(plant),
+      fetchAllRows('intacs', 'id_inv,received_qty,do_no,do_date', q => q.eq('plant', plant).eq('ym', ym)),
+      BACKEND.getRekapDetail(plant, ym)
     ]);
     const idByPart = {}, dockByPart = {};
     master.forEach(m => { idByPart[m.part] = m.id; dockByPart[m.part] = m.dock; });
@@ -542,13 +584,14 @@ const BACKEND = {
         dm[o.do_no] = (dm[o.do_no] || 0) + o.received_qty;
       }
     });
-    return { ym, rekap, idByPart, dockByPart, intacsQtyMap, intacsDoMap };
+    return { plant, ym, rekap, idByPart, dockByPart, intacsQtyMap, intacsDoMap };
   },
 
-  async getClosingInvoiceSaved(ym) {
-    const rows = await fetchAllRows('closing_invoices', '*', q => q.eq('ym', ym));
+  async getClosingInvoiceSaved(plant, ym) {
+    plant = normPlant(plant);
+    const rows = await fetchAllRows('closing_invoices', '*', q => q.eq('plant', plant).eq('ym', ym));
     return {
-      ym,
+      plant, ym,
       fileName: rows.length ? rows[0].file_name : '',
       rows: rows.map(r => ({
         invoiceNo: r.invoice_no, manifest: r.manifest, grDate: r.gr_date, poNumber: r.po_number,
@@ -558,10 +601,11 @@ const BACKEND = {
     };
   },
 
-  async saveClosingInvoice(ym, fileName, rows) {
-    await sb.from('closing_invoices').delete().eq('ym', ym);
+  async saveClosingInvoice(plant, ym, fileName, rows) {
+    plant = normPlant(plant);
+    await sb.from('closing_invoices').delete().eq('plant', plant).eq('ym', ym);
     const payload = (rows || []).map(r => ({
-      ym, file_name: fileName || '', invoice_no: r.invoiceNo || '', manifest: r.manifest || '',
+      plant, ym, file_name: fileName || '', invoice_no: r.invoiceNo || '', manifest: r.manifest || '',
       gr_date: r.grDate || '', po_number: r.poNumber || '', part_no: r.partNo || '',
       part_name: r.partName || '', dock: r.dock || '',
       qty: Number(r.qty) || 0, price: Number(r.price) || 0, amount: Number(r.amount) || 0
@@ -573,11 +617,12 @@ const BACKEND = {
     return { ok: true, count: payload.length };
   },
 
-  async getBalanceBaseData(ym) {
+  async getBalanceBaseData(plant, ym) {
+    plant = normPlant(plant);
     const [master, intacs, rekap] = await Promise.all([
-      BACKEND.getMaster(),
-      fetchAllRows('intacs', 'id_inv,received_qty,do_no,do_date', q => q.eq('ym', ym)),
-      BACKEND.getRekapDetail(ym)
+      BACKEND.getMaster(plant),
+      fetchAllRows('intacs', 'id_inv,received_qty,do_no,do_date', q => q.eq('plant', plant).eq('ym', ym)),
+      BACKEND.getRekapDetail(plant, ym)
     ]);
     const idByPart = {}, nameById = {};
     master.forEach(m => {
@@ -605,13 +650,14 @@ const BACKEND = {
       });
     });
 
-    return { ym, dos: Object.values(doMap).sort((a, b) => a.dono.localeCompare(b.dono)), mf, nameById };
+    return { plant, ym, dos: Object.values(doMap).sort((a, b) => a.dono.localeCompare(b.dono)), mf, nameById };
   },
 
-  async getBalanceFileSaved(ym) {
-    const rows = await fetchAllRows('balance_files', '*', q => q.eq('ym', ym));
+  async getBalanceFileSaved(plant, ym) {
+    plant = normPlant(plant);
+    const rows = await fetchAllRows('balance_files', '*', q => q.eq('plant', plant).eq('ym', ym));
     return {
-      ym,
+      plant, ym,
       fileName: rows.length ? rows[0].file_name : '',
       rows: rows.map(r => ({
         dono: r.do_no, date: r.del_date, ref: r.order_ref, id: r.id_inv, name: r.part_name,
@@ -622,10 +668,11 @@ const BACKEND = {
     };
   },
 
-  async saveBalanceFile(ym, fileName, rows) {
-    await sb.from('balance_files').delete().eq('ym', ym);
+  async saveBalanceFile(plant, ym, fileName, rows) {
+    plant = normPlant(plant);
+    await sb.from('balance_files').delete().eq('plant', plant).eq('ym', ym);
     const payload = (rows || []).map(r => ({
-      ym, file_name: fileName || '', do_no: r.dono || '', del_date: r.date || '',
+      plant, ym, file_name: fileName || '', do_no: r.dono || '', del_date: r.date || '',
       order_ref: r.ref || '', id_inv: r.id || '', part_name: r.name || '',
       qty: Number(r.qty) || 0, price: Number(r.price) || 0, arup: Number(r.arup) || 0,
       varup: Number(r.varup) || 0, amount: Number(r.amount) || 0, ar_amount: Number(r.arAmount) || 0,
@@ -638,10 +685,11 @@ const BACKEND = {
     return { ok: true, count: payload.length };
   },
 
-  async updateBalanceArup(ym, dono, idInv, newArup) {
+  async updateBalanceArup(plant, ym, dono, idInv, newArup) {
+    plant = normPlant(plant);
     newArup = Math.max(0, Number(newArup) || 0);
     const { data, error } = await sb.from('balance_files')
-      .select('*').eq('ym', ym).eq('do_no', String(dono).trim()).eq('id_inv', String(idInv).trim());
+      .select('*').eq('plant', plant).eq('ym', ym).eq('do_no', String(dono).trim()).eq('id_inv', String(idInv).trim());
     if (error) throw new Error(error.message);
     if (!data || !data.length) throw new Error('Baris DO & Item tidak ditemukan di database.');
 
@@ -664,6 +712,15 @@ const BACKEND = {
   }
 };
 
+const PLANT_SCOPED_FN = {
+  getStatus: true, getInit: true, getMaster: true, saveMaster: true,
+  getOrderUniqs: true, getUnmappedParts: true, uploadRows: true, saveDo: true,
+  getMonthData: true, getDailyData: true, getRekapDetail: true,
+  getClosingBaseData: true, getClosingInvoiceSaved: true, saveClosingInvoice: true,
+  getBalanceBaseData: true, getBalanceFileSaved: true, saveBalanceFile: true,
+  updateBalanceArup: true
+};
+
 window.google = {
   script: {
     run: (() => {
@@ -682,6 +739,11 @@ window.google = {
             const fn = BACKEND[fnName];
             if (!fn) throw new Error('Fungsi belum tersedia: ' + fnName);
             const callArgs = Array.isArray(args) ? args.slice() : [];
+            if (PLANT_SCOPED_FN[fnName]) {
+              const p = normPlant(window.ACTIVE_PLANT || 'P1');
+              assertPlantAccess(user, p);
+              callArgs.unshift(p);
+            }
             if (['whoami', 'changeMyPassword', 'deleteUser'].includes(fnName)) {
               callArgs.unshift(user);
             }
