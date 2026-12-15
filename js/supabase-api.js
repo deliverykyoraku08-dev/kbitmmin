@@ -305,6 +305,8 @@ const BACKEND = {
     if (key === 'INTACS') {
       const map = new Map();
       let skipped = 0;
+      const datesByPlant = {};
+
       rows.forEach(r => {
         const dt = String(r[9] || '').trim();
         const idInv = String(r[2] || '').trim();
@@ -324,27 +326,35 @@ const BACKEND = {
           order_qty: Number(r[5]) || 0,
           received_qty: Number(r[6]) || 0,
           remain_qty: Number(r[7]) || 0,
-          do_no: String(r[8]) || '',
+          do_no: String(r[8] || ''),
           do_date: dt,
           order_ref: String(r[10] || ''),
           status_do: String(r[11] || '')
         });
+        (datesByPlant[rowPlant] = datesByPlant[rowPlant] || new Set()).add(dt);
       });
 
       const payload = [...map.values()];
-      const existing = new Set((await fetchAllRows('intacs', 'sig', q => q.in('sig', payload.map(x => x.sig)))).map(x => x.sig));
-      const fresh = payload.filter(x => !existing.has(x.sig));
-      skipped += (payload.length - fresh.length);
+      if (!payload.length) return { ok: true, written: 0, skipped };
 
-      for (let i = 0; i < fresh.length; i += 1000) {
-        const { error } = await sb.from('intacs').upsert(fresh.slice(i, i + 1000), { onConflict: 'sig', ignoreDuplicates: true });
+      // Hapus data Intacs lama pada tanggal DO yang ada di file baru agar revisi qty otomatis ter-update
+      for (const pKey of Object.keys(datesByPlant)) {
+        const dtList = [...datesByPlant[pKey]];
+        for (let i = 0; i < dtList.length; i += 200) {
+          const { error: delErr } = await sb.from('intacs')
+            .delete()
+            .eq('plant', pKey)
+            .in('do_date', dtList.slice(i, i + 200));
+          if (delErr) throw new Error(delErr.message);
+        }
+      }
+
+      for (let i = 0; i < payload.length; i += 1000) {
+        const { error } = await sb.from('intacs').upsert(payload.slice(i, i + 1000), { onConflict: 'sig' });
         if (error) throw new Error(error.message);
       }
-      return { ok: true, written: fresh.length, skipped };
+      return { ok: true, written: payload.length, skipped };
     }
-
-    throw new Error('Dataset tidak dikenal: ' + key);
-  },
 
   async saveDo(plant, scope, dt, dock, cycle, no) {
     plant = normPlant(plant);
