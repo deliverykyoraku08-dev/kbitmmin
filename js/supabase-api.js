@@ -308,11 +308,12 @@ const BACKEND = {
       rows.forEach(r => {
         const dt = String(r[9] || '').trim();
         const idInv = String(r[2] || '').trim();
+        const rowPlant = r[12] ? normPlant(r[12]) : plant;
         if (!dt || !idInv) { skipped++; return; }
-        const sig = `${plant}|${r[0]}|${r[1]}|${idInv}|${r[4]}|${r[5]}|${r[6]}|${r[8]}|${dt}`;
+        const sig = `${rowPlant}|${r[0]}|${r[1]}|${idInv}|${r[4]}|${r[5]}|${r[6]}|${r[8]}|${dt}`;
         if (map.has(sig)) { skipped++; return; }
         map.set(sig, {
-          plant,
+          plant: rowPlant,
           sig,
           ym: dt.slice(0, 7),
           order_no: String(r[0] || ''),
@@ -323,7 +324,7 @@ const BACKEND = {
           order_qty: Number(r[5]) || 0,
           received_qty: Number(r[6]) || 0,
           remain_qty: Number(r[7]) || 0,
-          do_no: String(r[8] || ''),
+          do_no: String(r[8]) || '',
           do_date: dt,
           order_ref: String(r[10] || ''),
           status_do: String(r[11] || '')
@@ -331,7 +332,7 @@ const BACKEND = {
       });
 
       const payload = [...map.values()];
-      const existing = new Set((await fetchAllRows('intacs', 'sig', q => q.eq('plant', plant).in('sig', payload.map(x => x.sig)))).map(x => x.sig));
+      const existing = new Set((await fetchAllRows('intacs', 'sig', q => q.in('sig', payload.map(x => x.sig)))).map(x => x.sig));
       const fresh = payload.filter(x => !existing.has(x.sig));
       skipped += (payload.length - fresh.length);
 
