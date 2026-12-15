@@ -1474,7 +1474,7 @@ $('#bFile').onchange = async e => {
     const parsed = [];
     for (let i = hi + 1; i < aoa.length; i++){
       const r = aoa[i]; if (!r) continue;
-      const m = txt(g(r, 'item')).match(/^(\d+)\s+(.*)$/), dono = txt(g(r, 'no'));
+      const m = txt(g(r, 'item')).match(/^([A-Za-z0-9-]+)\s+(.*)$/), dono = txt(g(r, 'no'));
       if (!m || !dono) continue;
       const qty = num(g(r, 'qty')), price = num(g(r, 'price')), arup = num(g(r, 'arup'));
       const amount = C.amount >= 0 ? num(g(r, 'amount')) : qty * price;
