@@ -139,7 +139,7 @@ const BACKEND = {
       throw new Error('Username 3-30 karakter (huruf kecil, angka, titik, underscore, strip).');
     }
     const name = String(payload.name || '').trim() || uname;
-    const role = payload.role === 'admin' ? 'admin' : 'user';
+    const role = String(payload.role || '').trim().toLowerCase() === 'admin' ? 'admin' : 'user';
     const active = !!payload.active;
     const plant_access = ['P1', 'P2', 'ALL'].includes(payload.plantAccess) ? payload.plantAccess : 'ALL';
     const pw = String(payload.password || '');
@@ -337,7 +337,6 @@ const BACKEND = {
       const payload = [...map.values()];
       if (!payload.length) return { ok: true, written: 0, skipped };
 
-      // Hapus data Intacs lama pada tanggal DO yang ada di file baru agar revisi qty otomatis ter-update
       for (const pKey of Object.keys(datesByPlant)) {
         const dtList = [...datesByPlant[pKey]];
         for (let i = 0; i < dtList.length; i += 200) {
@@ -355,6 +354,9 @@ const BACKEND = {
       }
       return { ok: true, written: payload.length, skipped };
     }
+
+    throw new Error('Dataset tidak dikenal: ' + key);
+  },
 
   async saveDo(plant, scope, dt, dock, cycle, no) {
     plant = normPlant(plant);
