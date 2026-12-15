@@ -734,7 +734,7 @@ window.google = {
           try {
             const user = getSessionUser();
             if (!token || !user) throw new Error('SESSION_EXPIRED');
-            if (ADMIN_ONLY_FN[fnName] && user.role !== 'admin') {
+            if (ADMIN_ONLY_FN[fnName] && String(user.role || '').trim().toLowerCase() !== 'admin') {
               throw new Error('Akses ditolak: menu ini khusus Administrator.');
             }
             const fn = BACKEND[fnName];
