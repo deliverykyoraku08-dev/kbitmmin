@@ -861,8 +861,7 @@ $('#rCsv').onclick = () => {
   const mk = lab => [...Array(n).keys()].map(d => `${lab} ${ym}-${String(d+1).padStart(2,'0')}`);
   const lines = [[...head, ...mk('Order'), ...mk('Intacs')]];
   MONTH.rows.forEach(r => lines.push([r.dock, r.id, r.part, r.name, r.uniq, ...r.order, ...r.intacs]));
-  const csv = lines.map(l => l.map(v => '"' + String(v).replace(/"/g,'""') + '"').join(',')).join('
-');
+  const csv = lines.map(l => l.map(v => '"' + String(v).replace(/"/g,'""') + '"').join(',')).join('\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], {type:'text/csv'}));
   a.download = `resume_${ym}.csv`; a.click();
