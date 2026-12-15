@@ -281,7 +281,7 @@
     <button data-tab="balance">Balance Amount</button>
     <button data-tab="upload">Upload Data</button>
     <button data-tab="master">Master Part</button>
-    <button data-tab="settings" id="navSettings">Pengaturan</button>
+    <button data-tab="settings" id="navSettings" class="hide">Pengaturan</button>
   </nav>
   <div class="uchip"><span><b id="uName">-</b> <span class="rolebadge" id="uRole">-</span></span><button id="btnPw">Ganti Password</button><button id="btnLogout">Keluar</button></div>
 </header>
@@ -684,18 +684,26 @@ const TAB_ROLES = {
   admin: ['resume','daily','rekap','closing','balance','upload','master','settings'],
   user:  ['resume','daily','rekap','upload','master']
 };
-const canTab = t => !!(ME && (TAB_ROLES[ME.role] || []).includes(t));
+const isAdmin = () => !!(ME && String(ME.role || '').trim().toLowerCase() === 'admin');
+const canTab = t => {
+  if (!ME) return false;
+  if (t === 'settings' || t === 'closing' || t === 'balance') return isAdmin();
+  return (TAB_ROLES[isAdmin() ? 'admin' : 'user'] || []).includes(t);
+};
+
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
   if (!canTab(b.dataset.tab)) return;
   document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
-  ['resume','daily','rekap','closing','balance','upload','master','settings'].forEach(t => $('#tab-' + t).classList.toggle('hide', t !== b.dataset.tab));
+  ['resume','daily','rekap','closing','balance','upload','master','settings'].forEach(t => {
+    $('#tab-' + t).classList.toggle('hide', t !== b.dataset.tab || !canTab(t));
+  });
   if (b.dataset.tab === 'daily') loadDaily();
   if (b.dataset.tab === 'rekap') loadRekap();
   if (b.dataset.tab === 'closing') initClosingTab();
   if (b.dataset.tab === 'balance') initBalanceTab();
   if (b.dataset.tab === 'master') loadMaster();
   if (b.dataset.tab === 'upload') renderDb();
-  if (b.dataset.tab === 'settings') loadUsers();
+  if (b.dataset.tab === 'settings' && isAdmin()) loadUsers();
 });
 
 /* ---------- init ---------- */
@@ -2058,11 +2066,17 @@ function showLogin(msg){
 }
 
 function applyRole(){
+  const admin = isAdmin();
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('hide', !canTab(b.dataset.tab)));
+  $('#navSettings').classList.toggle('hide', !admin);
+  if (!admin){
+    $('#tab-settings').classList.add('hide');
+    $('#uTable').innerHTML = '';
+  }
   $('#uName').textContent = ME.name || ME.username;
   const rb = $('#uRole');
-  rb.textContent = ME.role === 'admin' ? 'ADMIN' : 'USER';
-  rb.className = 'rolebadge' + (ME.role === 'admin' ? '' : ' user');
+  rb.textContent = admin ? 'ADMIN' : 'USER';
+  rb.className = 'rolebadge' + (admin ? '' : ' user');
 
   const acc = ME.plantAccess || 'ALL';
   document.querySelectorAll('#plantSwitch button').forEach(b => {
