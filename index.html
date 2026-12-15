@@ -852,7 +852,6 @@ function applyResumeFreeze(){
   });
 }
 window.addEventListener('resize', debounce(applyResumeFreeze, 150));
-const zeros = n => Array(n).fill(0);
 
 $('#rCsv').onclick = () => {
   if (!MONTH) return;
