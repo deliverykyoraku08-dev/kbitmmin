@@ -1,4 +1,4 @@
 window.APP_CONFIG = {
-  SUPABASE_URL: "https://ISI-PROJECT-ID-KAMU.supabase.co",
-  SUPABASE_KEY: "ISI-PUBLISHABLE-OR-ANON-KEY-KAMU"
+  SUPABASE_URL: "https://huzvybchbctiscdrofrx.supabase.co",
+  SUPABASE_KEY: "sb_publishable_4u95gYd7yRJ8ZekCrQ6yNA_-JNl3dU5"
 };
